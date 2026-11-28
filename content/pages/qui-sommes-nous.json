@@ -132,11 +132,6 @@
         "photo": "/assets/img/equipe/mazidath-bello-equipe.jpg"
       },
       {
-        "nom": "Anicette",
-        "role": "Chargée des finances",
-        "photo": "/assets/img/equipe/anicette.jpg"
-      },
-      {
         "nom": "Élie Ladedji",
         "role": "Responsable croissance & stratégie",
         "photo": "/assets/img/equipe/elie-ladedji.jpg"
@@ -175,6 +170,11 @@
         "nom": "José Pascaël Agbo",
         "role": "Coordinateur du Cercle des Lauréats",
         "photo": "/assets/img/equipe/jose-pascael-agbo.jpg"
+      },
+      {
+        "nom": "Anisette Toto Agbré",
+        "role": "Chargée des finances",
+        "photo": "/assets/img/equipe/anisette-toto-agbre.jpg"
       },
       {
         "nom": "Ezékias Gbessé",
