@@ -132,13 +132,18 @@
         "photo": "/assets/img/equipe/mazidath-bello-equipe.jpg"
       },
       {
+        "nom": "Anicette",
+        "role": "Chargée des finances",
+        "photo": "/assets/img/equipe/anicette.jpg"
+      },
+      {
         "nom": "Élie Ladedji",
         "role": "Responsable croissance & stratégie",
         "photo": "/assets/img/equipe/elie-ladedji.jpg"
       },
       {
         "nom": "Marielle Adjalla",
-        "role": "Chargée des finances & de la coordination",
+        "role": "Chargée de l'orchestration événementielle",
         "photo": "/assets/img/equipe/marielle-adjalla.jpg"
       },
       {
