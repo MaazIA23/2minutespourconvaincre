@@ -1467,3 +1467,7 @@ html, body { overflow-x: clip; }
 body { top: 0 !important; position: static !important; }
 .goog-text-highlight, font[style] { background: none !important; box-shadow: none !important; }
 @media (max-width: 380px) { .site-header .btn-header-support { display: none; } }
+
+.cookies-liens, .charte-v2 .cookies .cookies-liens { margin: 8px 0 0; font-size: .82rem; }
+.charte-v2 .cookies .cookies-liens a { color: var(--gold-text); }
+.cookies-liens a { color: inherit; text-decoration: underline; text-underline-offset: 2px; }
