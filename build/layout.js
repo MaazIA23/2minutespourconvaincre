@@ -20,7 +20,7 @@ function renderHeader(data, activeSlug) {
   return `
 <header class="site-header" id="site-header">
   <div class="container header-inner">
-    <a href="/" class="logo" aria-label="${data.site.nomSite}, accueil">
+    <a href="/" class="logo notranslate" translate="no" aria-label="${data.site.nomSite}, accueil">
       <img src="/assets/img/logo-640.png" alt="${data.site.nomSite}" class="logo-img">
     </a>
     <nav class="main-nav" id="main-nav" aria-label="Navigation principale">
@@ -29,6 +29,7 @@ function renderHeader(data, activeSlug) {
       </ul>
     </nav>
     <div class="header-actions">
+      <div class="langue notranslate" translate="no" role="group" aria-label="Langue · Language"><button type="button" data-lang="fr" lang="fr">FR</button><button type="button" data-lang="en" lang="en">EN</button></div>
       <a href="/soutenir/" class="btn btn-header-support"><span aria-hidden="true">❤️</span> <span class="header-support-label">Soutenir</span></a>
       <a href="/candidature/" class="btn btn-primary btn-header-cta">Candidater</a>
       <button class="nav-toggle" id="nav-toggle" aria-expanded="false" aria-controls="main-nav" aria-label="Ouvrir le menu">
@@ -50,6 +51,7 @@ function renderFooter(data) {
     { label: "Partenaires", lien: "/partenaires/" },
     { label: "Impact", lien: "/impact/" },
     { label: "Qui sommes-nous ?", lien: "/qui-sommes-nous/" },
+    { label: "Laisser un témoignage", lien: "/temoignage/" },
   ];
   const navLinks = footerShortcuts
     .map((item) => `<li><a href="${item.lien}">${item.label}</a></li>`)
@@ -189,20 +191,20 @@ ${bodyHtml}
 ${bare ? "" : renderFooter(data)}
 <div class="cookies" id="cookies" role="dialog" aria-labelledby="cookies-titre" aria-describedby="cookies-texte" hidden>
   <div class="cookies-tete">
-    <p class="cookies-titre" id="cookies-titre">Vos données, vos choix</p>
-    <button type="button" class="cookies-continuer" data-cookies="essentiels">Continuer sans accepter</button>
+    <p class="cookies-titre" id="cookies-titre">Vos données personnelles</p>
   </div>
-  <p id="cookies-texte">Ce site utilise des cookies. Les cookies essentiels le font fonctionner et retiennent vos choix. Avec votre accord, d'autres cookies collectent des données personnelles : Google Analytics mesure l'audience (pages consultées, durée de visite, type d'appareil, localisation approximative) et YouTube affiche notre vidéo. Vous pouvez changer d'avis à tout moment avec « Gérer les cookies », en bas de chaque page. <a href="/confidentialite/#cookies">En savoir plus</a></p>
+  <p id="cookies-texte">Ce site collecte certaines informations, notamment lorsque vous remplissez un formulaire, et utilise des cookies techniques nécessaires à son fonctionnement, conformément au Code du numérique en République du Bénin (loi n°&nbsp;2017-20 du 20&nbsp;avril&nbsp;2018). Acceptez-vous la collecte et le traitement de vos données dans ces conditions ?</p>
+  <p class="cookies-liens"><a href="/confidentialite/#cookies">Politique de confidentialité</a> · <a href="/mentions-legales/">Mentions légales</a> · <a href="/cgu/">CGU</a> · <a href="/conditions-de-vente/">CGV</a></p>
   <div class="cookies-choix" id="cookies-choix" hidden>
     <label class="cookies-cat"><input type="checkbox" checked disabled><span><b>Essentiels</b>Toujours actifs. Nécessaires au fonctionnement du site.</span></label>
     <label class="cookies-cat"><input type="checkbox" id="cookies-mesure"><span><b>Mesure d'audience</b>Google Analytics : statistiques de visite pour améliorer le site.</span></label>
     <label class="cookies-cat"><input type="checkbox" id="cookies-videos"><span><b>Vidéos</b>YouTube : lecture des vidéos intégrées au site.</span></label>
   </div>
   <div class="cookies-actions">
-    <button type="button" class="btn btn-outline" data-cookies="essentiels">Essentiels uniquement</button>
-    <button type="button" class="btn btn-outline" id="cookies-personnaliser">Personnaliser</button>
+    <button type="button" class="btn btn-outline" data-cookies="essentiels">Je refuse</button>
+    <button type="button" class="btn btn-outline" id="cookies-personnaliser" style="display:none">Personnaliser</button>
     <button type="button" class="btn btn-outline" id="cookies-enregistrer" hidden>Enregistrer mes choix</button>
-    <button type="button" class="btn btn-primary" data-cookies="tout">Tout accepter</button>
+    <button type="button" class="btn btn-primary" data-cookies="tout">J'accepte</button>
   </div>
 </div>
 ${bare ? "" : renderWhatsappFloat(data)}

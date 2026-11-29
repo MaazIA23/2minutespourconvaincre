@@ -170,6 +170,7 @@ ${
       </figure>`).join("\n      ")}
     </div>
     <a href="/impact/#temoignages" class="acc-lien" data-reveal>Tous les témoignages <span aria-hidden="true">→</span></a>
+    <a href="/temoignage/" class="acc-lien" data-reveal style="margin-left:32px">Laisser un témoignage <span aria-hidden="true">→</span></a>
   </div>
 </section>`
     : ""
