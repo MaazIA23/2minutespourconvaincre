@@ -1454,3 +1454,16 @@ html, body { overflow-x: clip; }
 #notify .contact-form label { color: var(--navy-950); }
 /* Le flou d'arrière-plan sur l'en-tête enfermait le menu mobile (position fixe) dans la hauteur de l'en-tête : retiré. */
 .site-header.est-defile { backdrop-filter: none; -webkit-backdrop-filter: none; background: var(--navy-950); }
+
+/* Sélecteur de langue FR / EN */
+.langue { display: inline-flex; padding: 3px; border: 1px solid rgba(255, 255, 255, .35); border-radius: 999px; }
+.langue button { border: 0; background: none; color: #fff; font: 700 .72rem/1 inherit; letter-spacing: .06em; padding: 6px 9px; border-radius: 999px; cursor: pointer; }
+.langue button[aria-pressed="true"] { background: linear-gradient(160deg, #f3d58c, #c99a3a); color: #071487; }
+.main-nav a { white-space: nowrap; }
+@media (max-width: 1400px) and (min-width: 1025px) { .header-support-label { display: none; } }
+@media (max-width: 480px) { .langue { padding: 2px; } .langue button { padding: 6px 8px; font-size: .68rem; } .langue button[aria-pressed="true"] { display: none; } .langue button[aria-pressed="false"] { color: #fff; } }
+/* Masque l'interface de Google Traduction (barre, info-bulles, surlignage) */
+.goog-te-banner-frame, iframe.skiptranslate, .skiptranslate > iframe, #goog-gt-tt, .goog-te-balloon-frame, .goog-tooltip, .VIpgJd-ZVi9od-ORHb-OEVmcd, .VIpgJd-ZVi9od-aZ2wEe-wOHMyf { display: none !important; }
+body { top: 0 !important; position: static !important; }
+.goog-text-highlight, font[style] { background: none !important; box-shadow: none !important; }
+@media (max-width: 380px) { .site-header .btn-header-support { display: none; } }

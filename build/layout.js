@@ -20,7 +20,7 @@ function renderHeader(data, activeSlug) {
   return `
 <header class="site-header" id="site-header">
   <div class="container header-inner">
-    <a href="/" class="logo" aria-label="${data.site.nomSite}, accueil">
+    <a href="/" class="logo notranslate" translate="no" aria-label="${data.site.nomSite}, accueil">
       <img src="/assets/img/logo-640.png" alt="${data.site.nomSite}" class="logo-img">
     </a>
     <nav class="main-nav" id="main-nav" aria-label="Navigation principale">
@@ -29,6 +29,7 @@ function renderHeader(data, activeSlug) {
       </ul>
     </nav>
     <div class="header-actions">
+      <div class="langue notranslate" translate="no" role="group" aria-label="Langue · Language"><button type="button" data-lang="fr" lang="fr">FR</button><button type="button" data-lang="en" lang="en">EN</button></div>
       <a href="/soutenir/" class="btn btn-header-support"><span aria-hidden="true">❤️</span> <span class="header-support-label">Soutenir</span></a>
       <a href="/candidature/" class="btn btn-primary btn-header-cta">Candidater</a>
       <button class="nav-toggle" id="nav-toggle" aria-expanded="false" aria-controls="main-nav" aria-label="Ouvrir le menu">
