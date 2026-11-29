@@ -113,6 +113,7 @@ function main() {
   const faq = require("./pages/faq.js");
   const soutenir = require("./pages/soutenir.js");
   const soutenirMerci = require("./pages/soutenir-merci.js");
+  const temoignage = require("./pages/temoignage.js");
 
   writePage(
     "",
@@ -202,6 +203,16 @@ function main() {
       description: data.sponsoring.sousTitre,
       activeSlug: "partenaires",
       bodyHtml: sponsoring.render(data),
+    })
+  );
+
+  writePage(
+    "temoignage",
+    renderLayout(data, {
+      title: "Laisser un témoignage",
+      description: "Candidat, finaliste, spectateur ou partenaire : partagez votre expérience de Deux Minutes Pour Convaincre.",
+      activeSlug: "impact",
+      bodyHtml: temoignage.render(data),
     })
   );
 

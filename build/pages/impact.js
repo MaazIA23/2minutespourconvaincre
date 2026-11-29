@@ -126,6 +126,7 @@ function render(data) {
         .join("\n      ")}
     </div>`
     }
+    <p class="reveal" style="text-align:center; margin-top:28px;"><a href="/temoignage/" class="btn btn-outline">Laisser un témoignage</a></p>
   </div>
 </section>
 

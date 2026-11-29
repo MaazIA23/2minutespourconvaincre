@@ -569,6 +569,7 @@
   wireNetlifyForm("waitlist-form-accueil", "waitlist-accueil-note", "Merci ! Vous êtes inscrit(e). Un e-mail de confirmation vient de vous être envoyé, et nous vous préviendrons le jour de l'ouverture.");
   wireNetlifyForm("waitlist-form", "waitlist-form-note", "Merci ! Vous êtes inscrit(e) sur la liste d'attente, nous vous préviendrons dès l'ouverture des candidatures.");
   wireNetlifyForm("partenaire-form", "form-note", "Merci ! Votre demande a bien été enregistrée, nous revenons vers vous rapidement.");
+  wireNetlifyForm("temoignage-form", "temoignage-note", "Merci pour votre témoignage ! Il sera publié après validation par l'équipe.");
 })();
 
 /* Accueil : sur téléphone, le bouton WhatsApp flottant apparaît une fois le bandeau d'accueil dépassé. */

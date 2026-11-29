@@ -50,6 +50,7 @@ function renderFooter(data) {
     { label: "Partenaires", lien: "/partenaires/" },
     { label: "Impact", lien: "/impact/" },
     { label: "Qui sommes-nous ?", lien: "/qui-sommes-nous/" },
+    { label: "Laisser un témoignage", lien: "/temoignage/" },
   ];
   const navLinks = footerShortcuts
     .map((item) => `<li><a href="${item.lien}">${item.label}</a></li>`)
