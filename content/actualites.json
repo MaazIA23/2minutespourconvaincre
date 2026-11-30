@@ -6,17 +6,6 @@
     {
       "dateISO": "2026-10-15",
       "date": "15 octobre 2026",
-      "categorie": "Concours",
-      "titre": "Le spot de la 3ème édition est en ligne",
-      "image": "/assets/video/spot-3e-edition.jpg",
-      "alt": "Image du spot de la 3ème édition de Deux Minutes Pour Convaincre",
-      "resume": "Deux orateurs, une thématique, aucune seconde chance : la 3ème édition a son spot.",
-      "contenu": "En 34 secondes, le spot de la 3ème édition donne le ton : une scène où les mots deviennent des armes, deux minutes pour faire basculer un destin, et à la clé le Grand Prix de la Francophonie, une semaine en France. Il est à voir sur la page Candidature.",
-      "videoUrl": "/candidature/#spot"
-    },
-    {
-      "dateISO": "2026-10-15",
-      "date": "15 octobre 2026",
       "categorie": "Candidats",
       "titre": "Candidatures 2027 : cette année, tout commence en vidéo",
       "image": "/assets/img/galerie/2eme-edition/orateur-scene-2e.jpg",

@@ -15,7 +15,7 @@ function render(data) {
   <div class="container hero-inner">
     <figure class="hero-visual" data-reveal>
       <img src="/assets/img/galerie/2eme-edition/concours-orateur.jpg" alt="Un orateur sur la scène de Deux Minutes Pour Convaincre" fetchpriority="high">
-      <figcaption class="hero-badge"><span class="hero-badge-icon" aria-hidden="true">✈️</span><span><strong>Grand Prix de la Francophonie</strong>Une semaine en France pour le lauréat</span></figcaption>
+      <figcaption class="hero-badge"><span class="hero-badge-icon" aria-hidden="true">✈️</span><span><strong>Grand Prix de la Francophonie</strong>Une semaine d'immersion francophone pour le lauréat</span></figcaption>
     </figure>
     <div class="hero-copy">
       <p class="hero-kicker" data-reveal ${delai(1)}><span>3ème édition</span> Mars 2027 · Journée de la Francophonie</p>
@@ -126,11 +126,11 @@ ${
 
 <section class="acc-section acc-prix" id="grand-prix">
   <div class="container acc-prix-grille">
-    <figure class="acc-prix-photo" data-reveal><img src="/assets/img/candidature/paris.jpg" alt="La Tour Eiffel au coucher du soleil" loading="lazy"><figcaption class="acc-prix-badge"><span>Destination</span>France</figcaption></figure>
+    <figure class="acc-prix-photo" data-reveal><img src="/assets/img/candidature/espace-francophone.jpg" alt="Carte de l'espace francophone, du Bénin à l'Europe" loading="lazy"><figcaption class="acc-prix-badge"><span>Destination</span>Espace francophone</figcaption></figure>
     <div class="acc-prix-texte">
       <p class="acc-surtitre" data-reveal>La récompense</p>
       <h2 data-reveal ${delai(1)}>Le Grand Prix<br><em>de la Francophonie</em></h2>
-      <p class="acc-chapo" data-reveal ${delai(2)}>Parce qu'une victoire doit ouvrir une porte&nbsp;: le lauréat de la 3ème édition remporte une semaine en France.</p>
+      <p class="acc-chapo" data-reveal ${delai(2)}>Parce qu'une victoire doit ouvrir une porte&nbsp;: le lauréat de la 3ème édition remporte une semaine d'immersion dans l'espace francophone.</p>
       <a href="/candidature/" class="acc-lien" data-reveal ${delai(3)}>Tout savoir sur la candidature <span aria-hidden="true">→</span></a>
     </div>
   </div>
