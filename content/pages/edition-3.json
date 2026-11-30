@@ -111,8 +111,8 @@
     "eyebrow": "Impact 2027",
     "titre": "300 VOIX",
     "photo": "/assets/img/impact/300-voix.jpg",
-    "accroche": "Parce que la parole ne doit pas être réservée à ceux qui montent sur scène.",
-    "texte": "En 2027, Deux Minutes Pour Convaincre ira à la rencontre de 300 élèves et étudiants à travers des sessions dédiées à la prise de parole, à l'argumentation et à la confiance en soi.",
+    "accroche": "Parce que savoir prendre la parole, c'est déjà se préparer à l'emploi.",
+    "texte": "Au mois de la Francophonie, Deux Minutes Pour Convaincre va à la rencontre de 300 jeunes dans 10 établissements secondaires et universitaires : 30 élèves de Première, de Terminale ou étudiants de 1re année par établissement, pour une demi-journée de formation à la prise de parole. Un programme distinct du concours, gratuit pour les jeunes, pensé comme un levier d'autonomie et d'employabilité.",
     "ctaPrincipal": {
       "label": "Accueillir une session",
       "lien": "/partenaires/#devenir-partenaire"
@@ -123,7 +123,7 @@
     },
     "pourquoi": {
       "titre": "La scène ne doit pas être la seule porte d'entrée vers l'éloquence.",
-      "texte": "Deux Minutes Pour Convaincre est né sur une scène. Avec 300 Voix, nous faisons un pas de plus : aller directement à la rencontre des jeunes, dans leurs établissements, pour leur transmettre les outils qui permettent de prendre leur place, défendre leurs idées et faire entendre leur voix."
+      "texte": "Deux Minutes Pour Convaincre est né sur une scène. Avec 300 Voix, nous allons à la rencontre des jeunes au moment de leurs premiers choix d'orientation et d'insertion, pour leur transmettre les outils qui ouvrent des portes : se présenter, défendre une idée, convaincre un jury."
     },
     "snapshot": {
       "chiffre": "300",
@@ -132,52 +132,52 @@
         "Prise de parole",
         "Argumentation",
         "Confiance en soi",
-        "Improvisation"
+        "Employabilité"
       ]
     },
     "transmission": [
       {
         "numero": "01",
-        "titre": "Prendre la parole",
-        "description": "S'exprimer avec clarté, présence et assurance."
+        "titre": "Se présenter",
+        "description": "En une minute, avec clarté, présence et assurance."
       },
       {
         "numero": "02",
         "titre": "Argumenter",
-        "description": "Structurer une idée et défendre son point de vue avec conviction."
+        "description": "Structurer une idée et la défendre avec conviction."
       },
       {
         "numero": "03",
-        "titre": "Oser",
-        "description": "Dépasser le trac et prendre sa place face aux autres."
+        "titre": "Maîtriser son trac",
+        "description": "Par la respiration, la posture et le regard, pour oser prendre sa place."
       },
       {
         "numero": "04",
-        "titre": "Improviser",
-        "description": "Apprendre à réagir, penser rapidement et construire une réponse."
+        "titre": "Convaincre un jury",
+        "description": "Lors d'un entretien d'embauche, d'un oral ou d'une soutenance."
       }
     ],
     "parcoursSession": [
       {
-        "titre": "Comprendre",
-        "description": "Les principes essentiels de la prise de parole."
+        "titre": "Des coachs formés",
+        "description": "Cinq jeunes coachs, dont des lauréats des éditions précédentes du concours, formés à partir de nos attentes pédagogiques et répartis entre Cotonou et Parakou."
       },
       {
-        "titre": "Expérimenter",
-        "description": "Exercices, mises en situation et prises de parole."
+        "titre": "Une demi-journée de formation",
+        "description": "Dans chaque établissement, 30 jeunes apprennent à se présenter, argumenter, maîtriser leur trac et convaincre."
       },
       {
-        "titre": "Recevoir",
-        "description": "Feedback et conseils personnalisés."
+        "titre": "Un mini-concours",
+        "description": "À la fin de la formation, une évaluation sous forme de mini-concours interne."
       },
       {
-        "titre": "Oser",
-        "description": "Repartir avec des outils directement mobilisables."
+        "titre": "Une place à la finale",
+        "description": "Le meilleur jeune de chaque établissement est invité gratuitement à la grande finale de Deux Minutes Pour Convaincre."
       }
     ],
     "impactPreview": {
-      "titre": "Former une voix, c'est ouvrir une possibilité.",
-      "texte": "Confiance, expression, argumentation, leadership : les compétences transmises par 300 Voix dépassent la session elle-même et nourrissent un véritable parcours de projection académique et professionnelle.",
+      "titre": "Former une voix, c'est préparer à l'emploi.",
+      "texte": "Se présenter, défendre une idée, convaincre un jury : les compétences transmises par 300 Voix servent dès les premiers entretiens, oraux et soutenances. Elles font de la parole, et de la langue française, un véritable outil d'autonomie et d'employabilité dans l'espace francophone.",
       "cta": {
         "label": "Voir notre démarche d'impact",
         "lien": "/impact/"
@@ -185,7 +185,7 @@
     },
     "etablissements": {
       "titre": "Votre établissement souhaite accueillir 300 Voix ?",
-      "texte": "Nous organisons des sessions directement au sein des établissements partenaires afin de permettre à davantage de jeunes d'accéder à une formation pratique et exigeante à la prise de parole.",
+      "texte": "Lycées (classes de Première et de Terminale) et universités (1re année) : nous intervenons directement dans votre établissement, pour une demi-journée de formation gratuite auprès de 30 jeunes.",
       "cta": {
         "label": "Accueillir une session",
         "lien": "/partenaires/#devenir-partenaire"
@@ -193,7 +193,7 @@
     },
     "partenaires": {
       "titre": "Vous souhaitez contribuer au déploiement de 300 Voix ?",
-      "texte": "Entreprises, fondations et organisations engagées peuvent soutenir le déploiement du programme et contribuer à élargir son impact.",
+      "texte": "Entreprises, fondations, institutions et partenaires de la Francophonie peuvent soutenir 300 Voix et contribuer à l'autonomie et à l'employabilité des jeunes.",
       "cta": {
         "label": "Découvrir nos partenariats",
         "lien": "/partenaires/"
@@ -203,7 +203,7 @@
       "lignes": [
         "300 voix.",
         "300 occasions d'oser.",
-        "300 possibilités de faire entendre ses idées."
+        "300 jeunes mieux armés pour leur avenir."
       ],
       "sousLigne": "En 2027, la parole sort de la scène.",
       "ctaPrincipal": {

@@ -145,7 +145,7 @@
   "impact2027": {
     "eyebrow": "L'impact 2027",
     "titre": "300 Voix",
-    "description": "300 élèves et étudiants bénéficieront d'une formation en art oratoire.",
+    "description": "300 élèves et étudiants formés à la prise de parole, pour gagner en autonomie et en employabilité.",
     "cta": {
       "label": "Découvrir 300 Voix →",
       "lien": "/editions/3eme-edition/#nouveautes"
@@ -195,11 +195,11 @@
       },
       {
         "titre": "300 Voix",
-        "description": "Des sessions de prise de parole, d'argumentation et de confiance en soi pour 300 élèves et étudiants, là où ils étudient."
+        "description": "Une demi-journée de formation à la prise de parole pour 300 élèves et étudiants, dans leurs établissements : se présenter, argumenter, convaincre, et gagner en employabilité."
       },
       {
         "titre": "La création d'opportunités",
-        "description": "Trophées, enveloppes financières, attestations officielles et, dès 2027, une semaine d'immersion dans l'espace francophone pour le lauréat du Grand Prix de la Francophonie."
+        "description": "Trophées, attestations officielles et, dès 2027, une semaine d'immersion dans l'espace francophone pour le lauréat du Grand Prix de la Francophonie."
       }
     ]
   }
