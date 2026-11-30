@@ -43,9 +43,9 @@
   "sectionFinale": {
     "titre": "Vous préférez découvrir notre projet avant de nous contacter ?",
     "ctaLabel": "Télécharger le dossier de sponsoring",
-    "dossierPdf": "/assets/documents/dossier-sponsoring-2mpc-2027.pdf",
+    "dossierPdf": "/assets/documents/dossier-sponsoring-2mpc-2027-essentiel.pdf",
     "ctaEssentielLabel": "Version essentielle (8 pages)",
-    "dossierEssentielPdf": "/assets/documents/dossier-sponsoring-2mpc-2027-essentiel.pdf"
+    "dossierEssentielPdf": null
   },
   "intro": [
     "Une aventure collective, portée par vous.",
