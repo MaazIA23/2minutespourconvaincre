@@ -81,7 +81,8 @@ function render(data) {
   <div class="container">
     <div class="section-head reveal">
       <p class="eyebrow">Ce que nous transmettons</p>
-      <h2>Quatre compétences, une même ambition</h2>
+      <h2>Quatre compétences pour l'autonomie et l'employabilité</h2>
+      <p class="section-lead">${edition3.programme300Voix.texte}</p>
     </div>
     <div class="voix-transmet-grid">
       ${edition3.programme300Voix.transmission
@@ -101,7 +102,7 @@ function render(data) {
   <div class="container">
     <div class="section-head reveal">
       <p class="eyebrow">Concrètement</p>
-      <h2>Une session 300 Voix, concrètement ?</h2>
+      <h2>300 Voix, concrètement ?</h2>
     </div>
     <ol class="timeline">
       ${edition3.programme300Voix.parcoursSession

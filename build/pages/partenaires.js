@@ -12,8 +12,7 @@ function render(data) {
     <h1>${partenaires.hero.titre}</h1>
     <p class="page-hero-lead">${partenaires.hero.sousTitre}</p>
     <div class="hero-ctas">
-      <a href="/assets/documents/dossier-sponsoring-2mpc-2027.pdf" class="btn btn-blanc btn-lg" download><svg class="btn-ico" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11"/><path d="m7 10 5 5 5-5"/><path d="M5 20h14"/></svg> Dossier de sponsoring</a>
-      <a href="/assets/documents/dossier-sponsoring-2mpc-2027-essentiel.pdf" class="btn btn-outline btn-lg" download><svg class="btn-ico" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11"/><path d="m7 10 5 5 5-5"/><path d="M5 20h14"/></svg> Version essentielle</a>
+      <a href="/assets/documents/dossier-sponsoring-2mpc-2027-essentiel.pdf" class="btn btn-blanc btn-lg" download><svg class="btn-ico" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11"/><path d="m7 10 5 5 5-5"/><path d="M5 20h14"/></svg> Dossier de sponsoring</a>
       <a href="#devenir-partenaire" class="btn btn-outline btn-lg">Nous contacter</a>
     </div>
   </div>
@@ -93,7 +92,7 @@ function render(data) {
     <div class="section-head reveal">
       <h2>${partenaires.formulaire.titre}</h2>
       <p class="section-lead">${partenaires.formulaire.sousTitre}</p>
-      <p style="text-align:center"><a href="/assets/documents/dossier-sponsoring-2mpc-2027.pdf" class="btn btn-outline" download><svg class="btn-ico" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11"/><path d="m7 10 5 5 5-5"/><path d="M5 20h14"/></svg> Dossier de sponsoring 2027 (PDF)</a> <a href="/assets/documents/dossier-sponsoring-2mpc-2027-essentiel.pdf" class="btn btn-outline" download><svg class="btn-ico" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11"/><path d="m7 10 5 5 5-5"/><path d="M5 20h14"/></svg> Version essentielle (8 pages)</a></p>
+      <p style="text-align:center"><a href="/assets/documents/dossier-sponsoring-2mpc-2027-essentiel.pdf" class="btn btn-outline" download><svg class="btn-ico" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11"/><path d="m7 10 5 5 5-5"/><path d="M5 20h14"/></svg> Dossier de sponsoring 2027 (PDF)</a></p>
     </div>
     <form class="contact-form reveal" id="partenaire-form" data-netlify="true" name="demande-partenariat" netlify-honeypot="societe" novalidate>
       <input type="hidden" name="form-name" value="demande-partenariat">
