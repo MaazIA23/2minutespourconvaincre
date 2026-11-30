@@ -29,7 +29,7 @@ const PHRASES = [
   ["Ouverture le 15 janvier 2027", "Soyez prévenu(e) de l'ouverture"],
   ["Les candidatures ouvrent le <strong>15 janvier 2027</strong>", "Le calendrier des candidatures sera annoncé prochainement"],
   ["Candidatures ouvertes jusqu'au <strong>30 janvier 2027 à 23h59</strong>", "Candidatures bientôt ouvertes"],
-  ["<span>3ème édition</span> Mars 2027 · Journée de la Francophonie", "<span>3ème édition</span> En préparation"],
+  ["<span>3ème édition</span> Mars 2027 · Journée de la Francophonie", "<span>3ème édition</span> Bientôt"],
   ["</svg> Mars 2027</span>", "</svg> Dates à venir</span>"],
   [", en mars 2027.", "."],
 ];
