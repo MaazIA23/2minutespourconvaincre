@@ -1,17 +1,17 @@
 {
   "titre": "Offrez une voix à un jeune",
-  "sousTitre": "Choisissez précisément ce que vous financez : la formation de jeunes avec le programme 300 Voix, ou des places pour la grande finale offertes à des élèves et étudiants.",
+  "sousTitre": "Offrez à un jeune qui n'en a pas les moyens une formation à la prise de parole.",
   "montantMinimum": 2000,
   "ctaLabel": "Je soutiens",
   "_aide": "Les montants sont recalculés par netlify/functions/create-transaction.js à partir de ce fichier : modifier un prix ici suffit.",
   "options": {
     "voix": {
-      "titre": "Former des jeunes avec 300 Voix",
-      "texte": "Une demi-journée de formation à la prise de parole, dans leur établissement : se présenter, argumenter, convaincre.",
+      "titre": "Le programme 300 Voix",
+      "texte": "Une demi-journée de formation pour apprendre à se présenter, argumenter et convaincre.",
       "prixUnitaire": 8500,
       "unite": "jeune",
       "unites": "jeunes",
-      "libellePrix": "par jeune formé",
+      "libellePrix": "par jeune",
       "quantites": [
         1,
         3,
@@ -20,11 +20,13 @@
       ],
       "max": 300,
       "phrase": "Vous formez {n} à la prise de parole avec 300 Voix.",
-      "description": "Soutien 300 Voix · {q} jeune(s) formé(s)"
+      "description": "Soutien 300 Voix · {q} jeune(s) formé(s)",
+      "actif": true,
+      "question": "Combien de jeunes souhaitez-vous former ?"
     },
     "pass": {
       "titre": "Offrir des Pass Essentiel pour la finale",
-      "texte": "Nous les remettons à des élèves et étudiants qui n'auraient pas pu venir assister à la grande finale.",
+      "texte": "Des places pour la grande finale, offertes à des jeunes qui n'en ont pas les moyens.",
       "prixUnitaire": 5000,
       "unite": "pass",
       "unites": "passes",
@@ -37,13 +39,18 @@
       ],
       "max": 100,
       "phrase": "Vous offrez {n} pour la grande finale.",
-      "description": "Soutien · {q} Pass Essentiel offert(s) pour la finale"
+      "description": "Soutien · {q} Pass Essentiel offert(s) pour la finale",
+      "actif": false,
+      "question": "Combien de Pass Essentiel souhaitez-vous offrir ?"
     },
     "libre": {
-      "titre": "Faire un don libre",
-      "texte": "Vous choisissez le montant : il contribue à l'ensemble de l'édition.",
+      "titre": "Un don libre",
+      "texte": "Le montant de votre choix, pour l'ensemble de l'édition.",
       "phrase": "Vous soutenez la 3ème édition de Deux Minutes Pour Convaincre.",
-      "description": "Don libre · Deux Minutes Pour Convaincre"
+      "description": "Don libre · Deux Minutes Pour Convaincre",
+      "actif": true,
+      "libellePrix": "dès 2 000 FCFA",
+      "question": "Quel montant souhaitez-vous donner ?"
     }
   }
 }
