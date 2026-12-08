@@ -52,6 +52,9 @@ exports.handler = async function (event) {
 
   let amount;
   let description;
+  if (config.options[type] && config.options[type].actif === false) {
+    return erreur("Cette façon de soutenir n'est pas encore ouverte.");
+  }
   if (type === "voix" || type === "pass") {
     const opt = config.options[type];
     const quantite = Number(payload.quantite);

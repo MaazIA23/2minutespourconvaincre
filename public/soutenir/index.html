@@ -4,14 +4,14 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Soutenir l'événement | Deux Minutes Pour Convaincre</title>
-<meta name="description" content="Choisissez précisément ce que vous financez : la formation de jeunes avec le programme 300 Voix, ou des places pour la grande finale offertes à des élèves et étudiants.">
+<meta name="description" content="Offrez à un jeune qui n'en a pas les moyens une formation à la prise de parole.">
 <link rel="canonical" href="https://2minpourconvaincre.com/soutenir/">
 <meta name="theme-color" content="#071487">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="fr_FR">
 <meta property="og:site_name" content="Deux Minutes Pour Convaincre">
 <meta property="og:title" content="Soutenir l'événement | Deux Minutes Pour Convaincre">
-<meta property="og:description" content="Choisissez précisément ce que vous financez : la formation de jeunes avec le programme 300 Voix, ou des places pour la grande finale offertes à des élèves et étudiants.">
+<meta property="og:description" content="Offrez à un jeune qui n'en a pas les moyens une formation à la prise de parole.">
 <meta property="og:url" content="https://2minpourconvaincre.com/soutenir/">
 <meta property="og:image" content="https://2minpourconvaincre.com/assets/img/partage-2mpc-v2.jpg">
 <meta property="og:image:width" content="1200">
@@ -84,72 +84,65 @@
   <div class="container">
     <p class="eyebrow">Soutenir</p>
     <h1>Offrez une voix à un jeune</h1>
-    <p class="page-hero-lead">Choisissez précisément ce que vous financez : la formation de jeunes avec le programme 300 Voix, ou des places pour la grande finale offertes à des élèves et étudiants.</p>
+    <p class="page-hero-lead">Offrez à un jeune qui n'en a pas les moyens une formation à la prise de parole.</p>
   </div>
 </section>
 
 <section class="section" id="don">
   <div class="container">
-    <script type="application/json" id="soutien-config">{"min":2000,"cta":"Je soutiens","voix":{"prix":8500,"unite":"jeune","unites":"jeunes","phrase":"Vous formez {n} à la prise de parole avec 300 Voix.","max":300},"pass":{"prix":5000,"unite":"pass","unites":"passes","phrase":"Vous offrez {n} pour la grande finale.","max":100},"libre":{"phrase":"Vous soutenez la 3ème édition de Deux Minutes Pour Convaincre."}}</script>
-    <form class="soutien-form reveal" id="don-form" novalidate>
-      <h2 class="soutien-etape">1. Comment souhaitez-vous soutenir&nbsp;?</h2>
-      <div class="soutien-options">
-        
-      <label class="soutien-option is-active" data-option="voix">
-        <input type="radio" name="soutien-type" value="voix" checked>
-        <span class="soutien-option-titre">Former des jeunes avec 300 Voix</span>
-        <span class="soutien-option-texte">Une demi-journée de formation à la prise de parole, dans leur établissement : se présenter, argumenter, convaincre.</span>
-        <span class="soutien-prix">8 500&nbsp;FCFA par jeune formé</span>
-        <div class="soutien-quantites" role="group" aria-label="Nombre de jeunes">
-          <button type="button" class="soutien-q" data-q="1">1 jeune</button><button type="button" class="soutien-q" data-q="3">3 jeunes</button><button type="button" class="soutien-q is-active" data-q="5">5 jeunes</button><button type="button" class="soutien-q" data-q="10">10 jeunes</button>
-          <label class="soutien-autre">Autre nombre <input type="number" min="1" max="300" step="1" inputmode="numeric" data-autre="voix"></label>
+    <script type="application/json" id="soutien-config">{"min":2000,"cta":"Je soutiens","voix":{"prix":8500,"unite":"jeune","unites":"jeunes","phrase":"Vous formez {n} à la prise de parole avec 300 Voix.","max":300},"libre":{"phrase":"Vous soutenez la 3ème édition de Deux Minutes Pour Convaincre."}}</script>
+    <form class="soutien-form" id="don-form" novalidate>
+      <div class="soutien-bloc">
+        <h2 class="soutien-etape">1. Que souhaitez-vous soutenir&nbsp;?</h2>
+        <div class="soutien-choix-liste">
+        <label class="soutien-choix" data-option="voix">
+          <input type="radio" name="soutien-type" value="voix">
+          <span class="soutien-choix-titre">Le programme 300 Voix</span>
+          <span class="soutien-choix-texte">Une demi-journée de formation pour apprendre à se présenter, argumenter et convaincre.</span>
+          <span class="soutien-prix">8 500&nbsp;FCFA par jeune</span>
+        </label>
+        <label class="soutien-choix" data-option="libre">
+          <input type="radio" name="soutien-type" value="libre">
+          <span class="soutien-choix-titre">Un don libre</span>
+          <span class="soutien-choix-texte">Le montant de votre choix, pour l'ensemble de l'édition.</span>
+          <span class="soutien-prix">dès 2 000 FCFA</span>
+        </label>
         </div>
-      </label>
-        
-      <label class="soutien-option" data-option="pass">
-        <input type="radio" name="soutien-type" value="pass">
-        <span class="soutien-option-titre">Offrir des Pass Essentiel pour la finale</span>
-        <span class="soutien-option-texte">Nous les remettons à des élèves et étudiants qui n'auraient pas pu venir assister à la grande finale.</span>
-        <span class="soutien-prix">5 000&nbsp;FCFA par Pass Essentiel offert</span>
-        <div class="soutien-quantites" role="group" aria-label="Nombre de passes">
-          <button type="button" class="soutien-q" data-q="1">1 pass</button><button type="button" class="soutien-q" data-q="3">3 passes</button><button type="button" class="soutien-q" data-q="5">5 passes</button><button type="button" class="soutien-q" data-q="10">10 passes</button>
-          <label class="soutien-autre">Autre nombre <input type="number" min="1" max="100" step="1" inputmode="numeric" data-autre="pass"></label>
-        </div>
-      </label>
-        
-      <label class="soutien-option" data-option="libre">
-        <input type="radio" name="soutien-type" value="libre">
-        <span class="soutien-option-titre">Faire un don libre</span>
-        <span class="soutien-option-texte">Vous choisissez le montant : il contribue à l'ensemble de l'édition.</span>
-        <span class="soutien-libre"><input type="number" id="don-montant" min="2000" step="500" inputmode="numeric" placeholder="Montant en FCFA (dès 2 000)"></span>
-      </label>
       </div>
 
-      <div class="soutien-bas">
-        <div class="contact-form soutien-coordonnees">
-          <h2 class="soutien-etape">2. Vos coordonnées</h2>
-          <div class="form-row-pair">
-            <div class="form-row"><label for="don-prenom">Prénom</label><input type="text" id="don-prenom" name="prenom" autocomplete="given-name" maxlength="60" required></div>
-            <div class="form-row"><label for="don-nom">Nom</label><input type="text" id="don-nom" name="nom" autocomplete="family-name" maxlength="60" required></div>
-          </div>
-          <div class="form-row">
-            <label for="don-email">Adresse e-mail</label>
-            <input type="email" id="don-email" name="email" autocomplete="email" maxlength="120" required>
-            <small class="form-hint">Pour vous adresser votre reçu et nos remerciements.</small>
-          </div>
-          <div class="form-row">
-            <label for="don-organisation">Entreprise ou organisation (facultatif)</label>
-            <input type="text" id="don-organisation" name="organisation" autocomplete="organization" maxlength="80">
+      <div class="soutien-bloc" id="soutien-suite" hidden>
+        
+        <div class="soutien-detail" data-detail="voix" hidden>
+          <h2 class="soutien-etape">2. Combien de jeunes souhaitez-vous former ?</h2>
+          <div class="soutien-quantites" role="group" aria-label="Nombre de jeunes">
+            <button type="button" class="soutien-q" data-q="1">1 jeune</button><button type="button" class="soutien-q" data-q="3">3 jeunes</button><button type="button" class="soutien-q" data-q="5">5 jeunes</button><button type="button" class="soutien-q" data-q="10">10 jeunes</button>
+            <label class="soutien-autre">ou <input type="number" min="1" max="300" step="1" inputmode="numeric" placeholder="autre nombre" data-autre="voix"></label>
           </div>
         </div>
-        <div class="soutien-recap" aria-live="polite">
-          <p class="soutien-recap-label">Votre soutien</p>
-          <p class="soutien-total"><span id="don-total">—</span> <small>FCFA</small></p>
-          <p class="soutien-phrase" id="don-phrase"></p>
-          <button type="submit" class="btn btn-primary btn-lg btn-block" id="don-submit">Je soutiens</button>
-          <p class="soutien-securite">Paiement sécurisé par Mobile Money ou carte</p>
-          <p class="form-note" id="don-note" role="status"></p>
+        <div class="soutien-detail" data-detail="libre" hidden>
+          <h2 class="soutien-etape">2. Quel montant souhaitez-vous donner ?</h2>
+          <div class="soutien-libre"><input type="number" id="don-montant" min="2000" step="500" inputmode="numeric" placeholder="Montant en FCFA (dès 2 000)" aria-label="Montant en FCFA"></div>
         </div>
+        <p class="soutien-resume" aria-live="polite"><span class="soutien-total"><span id="don-total">—</span>&nbsp;<small>FCFA</small></span><span class="soutien-phrase" id="don-phrase"></span></p>
+      </div>
+
+      <div class="soutien-bloc contact-form soutien-coordonnees" id="soutien-coordonnees" hidden>
+        <h2 class="soutien-etape">3. Vos coordonnées</h2>
+        <div class="form-row-pair">
+          <div class="form-row"><label for="don-prenom">Prénom</label><input type="text" id="don-prenom" name="prenom" autocomplete="given-name" maxlength="60" required></div>
+          <div class="form-row"><label for="don-nom">Nom</label><input type="text" id="don-nom" name="nom" autocomplete="family-name" maxlength="60" required></div>
+        </div>
+        <div class="form-row">
+          <label for="don-email">Adresse e-mail <small>(pour votre reçu)</small></label>
+          <input type="email" id="don-email" name="email" autocomplete="email" maxlength="120" required>
+        </div>
+        <div class="form-row">
+          <label for="don-organisation">Entreprise ou organisation (facultatif)</label>
+          <input type="text" id="don-organisation" name="organisation" autocomplete="organization" maxlength="80">
+        </div>
+        <button type="submit" class="btn btn-primary btn-lg btn-block" id="don-submit">Je soutiens</button>
+        <p class="soutien-securite">Paiement sécurisé par Mobile Money ou carte</p>
+        <p class="form-note" id="don-note" role="status"></p>
       </div>
     </form>
   </div>
