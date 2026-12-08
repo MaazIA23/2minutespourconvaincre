@@ -1,6 +1,49 @@
 {
-  "titre": "Soutenir l'événement",
-  "sousTitre": "Votre don aide à faire grandir Deux Minutes Pour Convaincre et à offrir une scène plus grande aux prochains orateurs.",
+  "titre": "Offrez une voix à un jeune",
+  "sousTitre": "Choisissez précisément ce que vous financez : la formation de jeunes avec le programme 300 Voix, ou des places pour la grande finale offertes à des élèves et étudiants.",
   "montantMinimum": 2000,
-  "ctaLabel": "Faire un don"
+  "ctaLabel": "Je soutiens",
+  "_aide": "Les montants sont recalculés par netlify/functions/create-transaction.js à partir de ce fichier : modifier un prix ici suffit.",
+  "options": {
+    "voix": {
+      "titre": "Former des jeunes avec 300 Voix",
+      "texte": "Une demi-journée de formation à la prise de parole, dans leur établissement : se présenter, argumenter, convaincre.",
+      "prixUnitaire": 8500,
+      "unite": "jeune",
+      "unites": "jeunes",
+      "libellePrix": "par jeune formé",
+      "quantites": [
+        1,
+        3,
+        5,
+        10
+      ],
+      "max": 300,
+      "phrase": "Vous formez {n} à la prise de parole avec 300 Voix.",
+      "description": "Soutien 300 Voix · {q} jeune(s) formé(s)"
+    },
+    "pass": {
+      "titre": "Offrir des Pass Essentiel pour la finale",
+      "texte": "Nous les remettons à des élèves et étudiants qui n'auraient pas pu venir assister à la grande finale.",
+      "prixUnitaire": 5000,
+      "unite": "pass",
+      "unites": "passes",
+      "libellePrix": "par Pass Essentiel offert",
+      "quantites": [
+        1,
+        3,
+        5,
+        10
+      ],
+      "max": 100,
+      "phrase": "Vous offrez {n} pour la grande finale.",
+      "description": "Soutien · {q} Pass Essentiel offert(s) pour la finale"
+    },
+    "libre": {
+      "titre": "Faire un don libre",
+      "texte": "Vous choisissez le montant : il contribue à l'ensemble de l'édition.",
+      "phrase": "Vous soutenez la 3ème édition de Deux Minutes Pour Convaincre.",
+      "description": "Don libre · Deux Minutes Pour Convaincre"
+    }
+  }
 }

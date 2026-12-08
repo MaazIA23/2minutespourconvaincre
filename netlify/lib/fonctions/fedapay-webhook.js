@@ -56,6 +56,7 @@ async function sendNotificationEmail(entity) {
     "Un don vient d'être confirmé sur 2minpourconvaincre.com.",
     "",
     `Montant : ${amount ? `${amount} ${currency}` : "inconnu"}`,
+    entity && entity.description ? `Objet : ${entity.description}` : null,
     `Donateur : ${donateur}`,
     customerEmail ? `Email : ${customerEmail}` : null,
     `Référence FedaPay : ${(entity && entity.id) || "inconnue"}`,
