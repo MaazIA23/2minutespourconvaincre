@@ -349,58 +349,108 @@
     });
   })();
 
-  /* Formulaire de don (page /soutenir/) : bascule anonyme/nominatif + paiement FedaPay */
+  /* Formulaire de soutien (page /soutenir/) : 300 Voix, Pass Essentiel offerts ou don libre, total calculé en direct, paiement FedaPay */
   (function () {
     var form = document.getElementById("don-form");
-    if (!form) return;
-    var identiteRow = document.getElementById("don-identite");
-    var emailRow = document.getElementById("don-email-row");
-    var prenomInput = document.getElementById("don-prenom");
-    var nomInput = document.getElementById("don-nom");
-    var emailInput = document.getElementById("don-email");
+    var cfgEl = document.getElementById("soutien-config");
+    if (!form || !cfgEl) return;
+    var cfg = JSON.parse(cfgEl.textContent);
     var note = document.getElementById("don-note");
     var submitBtn = document.getElementById("don-submit");
+    var totalEl = document.getElementById("don-total");
+    var phraseEl = document.getElementById("don-phrase");
+    var montantLibre = document.getElementById("don-montant");
+    var quantites = { voix: 5, pass: 1 };
+    var fmt = function (n) { return n.toLocaleString("fr-FR").replace(/\u202f|\s/g, "\u00a0"); };
 
-    form.querySelectorAll('input[name="don-mode"]').forEach(function (radio) {
-      radio.addEventListener("change", function () {
-        var isNominatif = radio.value === "nominatif" && radio.checked;
-        identiteRow.hidden = !isNominatif;
-        emailRow.hidden = !isNominatif;
-        prenomInput.required = isNominatif;
-        nomInput.required = isNominatif;
-        emailInput.required = isNominatif;
+    function typeChoisi() {
+      var r = form.querySelector('input[name="soutien-type"]:checked');
+      return r ? r.value : "voix";
+    }
+    function etat() {
+      var type = typeChoisi();
+      if (type === "libre") {
+        var m = parseInt(montantLibre.value, 10);
+        return { type: type, quantite: null, montant: m >= cfg.min ? m : 0 };
+      }
+      var q = quantites[type];
+      return { type: type, quantite: q, montant: q > 0 ? q * cfg[type].prix : 0 };
+    }
+    function maj() {
+      var e = etat();
+      form.querySelectorAll(".soutien-option").forEach(function (o) {
+        o.classList.toggle("is-active", o.getAttribute("data-option") === e.type);
       });
-    });
+      totalEl.textContent = e.montant ? fmt(e.montant) : "—";
+      var phrase = "";
+      if (e.type === "libre") phrase = e.montant ? cfg.libre.phrase : "Indiquez un montant d'au moins " + fmt(cfg.min) + " FCFA.";
+      else if (e.quantite) {
+        var o = cfg[e.type];
+        phrase = o.phrase.replace("{n}", "<strong>" + e.quantite + " " + (e.quantite > 1 ? o.unites : o.unite) + "</strong>");
+      }
+      phraseEl.innerHTML = phrase;
+      submitBtn.textContent = e.montant ? cfg.cta + " · " + fmt(e.montant) + " FCFA" : cfg.cta;
+    }
 
-    form.addEventListener("submit", function (e) {
-      e.preventDefault();
-      if (!form.checkValidity()) {
-        note.textContent = "Merci de renseigner les champs obligatoires.";
+    form.querySelectorAll(".soutien-option").forEach(function (opt) {
+      var type = opt.getAttribute("data-option");
+      opt.querySelectorAll(".soutien-q").forEach(function (btn) {
+        btn.addEventListener("click", function (ev) {
+          ev.preventDefault();
+          opt.querySelector('input[name="soutien-type"]').checked = true;
+          quantites[type] = parseInt(btn.getAttribute("data-q"), 10);
+          opt.querySelectorAll(".soutien-q").forEach(function (b) { b.classList.toggle("is-active", b === btn); });
+          var autre = opt.querySelector("[data-autre]");
+          if (autre) autre.value = "";
+          maj();
+        });
+      });
+      var autre = opt.querySelector("[data-autre]");
+      if (autre) {
+        autre.addEventListener("input", function () {
+          opt.querySelector('input[name="soutien-type"]').checked = true;
+          var v = parseInt(autre.value, 10);
+          var max = cfg[type].max;
+          quantites[type] = v > 0 ? Math.min(v, max) : 0;
+          opt.querySelectorAll(".soutien-q").forEach(function (b) { b.classList.remove("is-active"); });
+          maj();
+        });
+      }
+    });
+    form.querySelectorAll('input[name="soutien-type"]').forEach(function (r) { r.addEventListener("change", maj); });
+    montantLibre.addEventListener("input", function () {
+      form.querySelector('input[name="soutien-type"][value="libre"]').checked = true;
+      maj();
+    });
+    maj();
+
+    form.addEventListener("submit", function (ev) {
+      ev.preventDefault();
+      var e = etat();
+      if (!e.montant) {
+        note.textContent = e.type === "libre" ? "Merci d'indiquer un montant d'au moins " + fmt(cfg.min) + " FCFA." : "Merci de choisir un nombre.";
         return;
       }
-      var modeInput = form.querySelector('input[name="don-mode"]:checked');
-      var isAnonymous = modeInput && modeInput.value === "anonyme";
-      var amount = parseInt(document.getElementById("don-montant").value, 10);
-
+      if (!form.checkValidity()) {
+        note.textContent = "Merci d'indiquer votre prénom, votre nom et une adresse e-mail valide.";
+        return;
+      }
       submitBtn.disabled = true;
-      note.textContent = "Redirection vers le paiement sécurisé...";
-
+      note.textContent = "Redirection vers le paiement sécurisé…";
       fetch("/.netlify/functions/create-transaction", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
-          amount: amount,
-          isAnonymous: isAnonymous,
-          prenom: isAnonymous ? "" : prenomInput.value,
-          nom: isAnonymous ? "" : nomInput.value,
-          email: isAnonymous ? "" : emailInput.value,
+          type: e.type,
+          quantite: e.quantite,
+          amount: e.type === "libre" ? e.montant : null,
+          prenom: document.getElementById("don-prenom").value,
+          nom: document.getElementById("don-nom").value,
+          email: document.getElementById("don-email").value,
+          organisation: document.getElementById("don-organisation").value,
         }),
       })
-        .then(function (res) {
-          return res.json().then(function (data) {
-            return { ok: res.ok, data: data };
-          });
-        })
+        .then(function (res) { return res.json().then(function (data) { return { ok: res.ok, data: data }; }); })
         .then(function (result) {
           if (result.ok && result.data.url) {
             window.location.href = result.data.url;

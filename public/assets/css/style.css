@@ -1471,3 +1471,38 @@ body { top: 0 !important; position: static !important; }
 .cookies-liens, .charte-v2 .cookies .cookies-liens { margin: 8px 0 0; font-size: .82rem; }
 .charte-v2 .cookies .cookies-liens a { color: var(--gold-text); }
 .cookies-liens a { color: inherit; text-decoration: underline; text-underline-offset: 2px; }
+
+/* ---------- Page Soutenir : choix du soutien, total en direct ---------- */
+.soutien-form { display: grid; gap: 28px; }
+.soutien-etape { font-size: 1.15rem; color: var(--navy-950); margin: 0 0 14px; }
+.soutien-options { display: grid; gap: 18px; grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); }
+.soutien-option { position: relative; display: flex; flex-direction: column; gap: 8px; background: #fff; border: 2px solid #dfe2f0; border-radius: 20px; padding: 22px 24px; cursor: pointer; transition: border-color .2s ease, box-shadow .2s ease; min-width: 0; }
+.soutien-option.is-active { border-color: var(--navy-950); box-shadow: 0 14px 34px rgba(40, 52, 119, .12); }
+.soutien-option input[type="radio"] { position: absolute; top: 22px; right: 22px; width: 20px; height: 20px; accent-color: var(--navy-950); }
+.soutien-option-titre { font-weight: 800; font-size: 1.12rem; color: var(--navy-950); padding-right: 34px; }
+.soutien-option-texte { font-size: .92rem; color: var(--ink-soft); }
+.soutien-prix { font-weight: 700; color: var(--gold-dark); font-size: .95rem; }
+.soutien-quantites { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 6px; }
+.soutien-q { border: 1.5px solid #dfe2f0; background: #fafbff; color: var(--navy-950); border-radius: 12px; padding: 8px 14px; font: inherit; font-weight: 600; font-size: .9rem; cursor: pointer; }
+.soutien-q.is-active { background: var(--navy-950); border-color: var(--navy-950); color: #fff; }
+.soutien-autre { display: flex; align-items: center; gap: 8px; font-size: .88rem; color: var(--ink-soft); }
+.soutien-autre input, .soutien-libre input { width: 100%; max-width: 110px; border: 1.5px solid #dfe2f0; border-radius: 12px; padding: 8px 10px; font: inherit; }
+.soutien-libre input { max-width: 100%; margin-top: 6px; }
+.soutien-bas { display: grid; gap: 20px; grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr)); align-items: stretch; }
+.soutien-coordonnees { max-width: none; margin: 0; }
+.soutien-recap { background: linear-gradient(165deg, #2f3c8a, #1e2759); color: #fff; border-radius: 20px; padding: 26px 28px; display: flex; flex-direction: column; gap: 10px; }
+.soutien-recap-label { font-size: .78rem; letter-spacing: .2em; text-transform: uppercase; color: #fbe27a; font-weight: 600; margin: 0; }
+.soutien-total { font-weight: 800; font-size: clamp(2rem, 4vw, 2.6rem); margin: 0; font-variant-numeric: tabular-nums; }
+.soutien-total small { font-size: 1rem; }
+.soutien-phrase { color: #dfe3ff; margin: 0; min-height: 1.5em; }
+.soutien-recap .btn { margin-top: auto; }
+.soutien-securite { font-size: .8rem; color: #c9cee9; text-align: center; margin: 0; }
+.soutien-recap .form-note { color: #fbe27a; margin: 0; }
+.charte-v2 #don .soutien-etape, #don .soutien-etape { font-size: 1.2rem; line-height: 1.3; margin: 0 0 14px; }
+#don .soutien-etape::after { display: none; }
+.charte-v2 #don .soutien-recap .soutien-total, #don .soutien-recap .soutien-total { color: #fff; }
+.charte-v2 #don .soutien-recap .soutien-phrase, #don .soutien-recap .soutien-phrase { color: #dfe3ff; }
+#don .soutien-form > *, #don .soutien-options > *, #don .soutien-bas > * { min-width: 0; }
+#don .soutien-autre { flex-wrap: wrap; }
+#don .soutien-coordonnees .form-row-pair { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 160px), 1fr)); gap: 12px; }
+#don .soutien-coordonnees .form-row, #don .soutien-coordonnees input { min-width: 0; width: 100%; }
