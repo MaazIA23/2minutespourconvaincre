@@ -323,7 +323,7 @@
       {
         "heading": "Paiement",
         "paragraphs": [
-          "Le paiement s'effectue en ligne par l'intermédiaire de FedaPay (Mobile Money : MTN, Moov, Celtiis au Bénin, ainsi que d'autres opérateurs d'Afrique de l'Ouest). La Muse Éloquente n'a jamais accès à votre code Mobile Money.",
+          "Le paiement s'effectue en ligne par l'intermédiaire de FedaPay (Mobile Money). La Muse Éloquente n'a jamais accès à votre code Mobile Money.",
           "La commande est définitive dès que FedaPay confirme le paiement."
         ]
       },
