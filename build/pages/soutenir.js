@@ -80,6 +80,7 @@ function render(data) {
         <p class="form-note" id="don-note" role="status"></p>
       </div>
     </form>
+    ${soutenir.paypal ? `<p class="soutien-paypal">${soutenir.paypal.texte} <a href="${soutenir.paypal.url}" target="_blank" rel="noopener">${soutenir.paypal.lien}</a>.</p>` : ""}
   </div>
 </section>
 `;

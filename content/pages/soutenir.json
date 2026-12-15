@@ -52,5 +52,10 @@
       "libellePrix": "dès 2 000 FCFA",
       "question": "Quel montant souhaitez-vous donner ?"
     }
+  },
+  "paypal": {
+    "url": "https://www.paypal.me/MazidathBello",
+    "texte": "Vous êtes à l'étranger ? Vous pouvez aussi nous soutenir par",
+    "lien": "PayPal"
   }
 }
