@@ -1501,3 +1501,5 @@ body { top: 0 !important; position: static !important; }
 #don .soutien-coordonnees .form-row, #don .soutien-coordonnees input { min-width: 0; width: 100%; }
 #don .soutien-coordonnees .btn { margin-top: 8px; }
 #don .soutien-securite { font-size: .8rem; color: var(--ink-soft); text-align: center; margin: 10px 0 0; }
+#don .soutien-paypal { max-width: 760px; margin: 28px auto 0; text-align: center; font-size: .92rem; color: var(--ink-soft); }
+#don .soutien-paypal a { color: var(--navy-950); font-weight: 600; text-decoration: underline; text-underline-offset: 3px; }

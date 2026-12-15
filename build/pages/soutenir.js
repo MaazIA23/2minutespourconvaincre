@@ -76,10 +76,11 @@ function render(data) {
           <input type="text" id="don-organisation" name="organisation" autocomplete="organization" maxlength="80">
         </div>
         <button type="submit" class="btn btn-primary btn-lg btn-block" id="don-submit">${soutenir.ctaLabel}</button>
-        <p class="soutien-securite">Paiement sécurisé par Mobile Money ou carte</p>
+        <p class="soutien-securite">Paiement sécurisé par Mobile Money</p>
         <p class="form-note" id="don-note" role="status"></p>
       </div>
     </form>
+    ${soutenir.paypal ? `<p class="soutien-paypal">${soutenir.paypal.texte} <a href="${soutenir.paypal.url}" target="_blank" rel="noopener">${soutenir.paypal.lien}</a>.</p>` : ""}
   </div>
 </section>
 `;
