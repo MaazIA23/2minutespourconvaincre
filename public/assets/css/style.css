@@ -1522,3 +1522,4 @@ body { top: 0 !important; position: static !important; }
 #coachs-300-voix .section-head { position: static; }
 #coachs-300-voix .section-head .section-lead { text-align: center; }
 #coachs-300-voix p { text-align: center; text-align-last: center; hyphens: none; }
+#coachs-300-voix .section-head .section-lead { text-wrap: balance; text-indent: 0; padding: 0; }

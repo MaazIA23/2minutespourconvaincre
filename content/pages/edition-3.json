@@ -248,7 +248,7 @@
           "prenom": "Tristan",
           "nom": "KOUNDE",
           "badge": "Coach",
-          "photo": null
+          "photo": "/assets/img/coachs/tristan-kounde.jpg"
         },
         {
           "prenom": "Lolita",
@@ -281,7 +281,7 @@
           "photo": "/assets/img/coachs/leonidas-mewoussi.jpg"
         }
       ],
-      "_note": "Section prête, masquée (visible: false) jusqu'à la liste définitive et l'accord de chaque coach. Photo de Tristan KOUNDE à fournir (portrait).",
+      "_note": "Section prête, masquée (visible: false) jusqu'à la liste définitive et l'accord de chaque coach.",
       "visible": false
     }
   },
