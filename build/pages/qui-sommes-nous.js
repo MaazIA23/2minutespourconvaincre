@@ -72,7 +72,7 @@ function render(data) {
       </div>
     </div>
     <div class="livre-bloc reveal">
-      <figure class="livre-photo"><img src="${livre.photo}" alt="Le livre Chroniques d'une voix qui s'est révélée, de Mazidath Bello" loading="lazy"></figure>
+      <figure class="livre-photo"><img src="${livre.photo}" alt="Le livre Chroniques d'une voix qui s'est révélée, de Mazidath BELLO" loading="lazy"></figure>
       <div class="livre-texte">
         <p class="eyebrow">Son livre</p>
         <h3>Chroniques d'une voix<br>qui s'est <span class="or-texte">révélée</span></h3>

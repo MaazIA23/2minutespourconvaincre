@@ -4,7 +4,7 @@ function render(data) {
   const { edition3, partenaires, editionsIndex, accueil, actualites, candidature, impact, quiSommesNous } = data;
   // Accueil : les 4 premiers membres ; le reste de l'équipe est sur Qui sommes-nous.
   const equipe = quiSommesNous.equipe.membres.slice(0, 4);
-  const temoins = ["José Pascaël Agbo", "Maître Huguette Bokpè Gnacadja"].map((n) => impact.temoignages.liste.find((t) => t.nom === n)).filter(Boolean);
+  const temoins = ["José Pascaël AGBO", "Maître Huguette BOKPÈ GNACADJA"].map((n) => impact.temoignages.liste.find((t) => t.nom === n)).filter(Boolean);
   const presentation = (accueil.sections || []).find((s) => s.id === "presentation");
   const voix = edition3.programme300Voix;
   const delai = (i, pas = 0.12) => `style="--delai:${(i * pas).toFixed(2)}s"`;
@@ -34,7 +34,7 @@ ${
     <p class="acc-surtitre" data-reveal>Qu'est-ce que Deux Minutes Pour Convaincre ?</p>
     <div class="acc-manifeste-grille">
       <h2 class="acc-grand acc-manifeste-titre" data-reveal ${delai(1)}>Deux minutes.<br>Une même thématique.<br><em>Deux thèses opposées.</em></h2>
-      <figure class="acc-manifeste-photo" data-reveal ${delai(2)}><img src="/assets/img/palmares/2eme-edition/audrey-bonnialy.jpg" alt="Audrey Bonnialy, finaliste, au micro sur la scène de la 2ème édition de Deux Minutes Pour Convaincre" loading="lazy"></figure>
+      <figure class="acc-manifeste-photo" data-reveal ${delai(2)}><img src="/assets/img/palmares/2eme-edition/audrey-bonnialy.jpg" alt="Audrey BONNIALY, finaliste, au micro sur la scène de la 2ème édition de Deux Minutes Pour Convaincre" loading="lazy"></figure>
       <div class="acc-manifeste-texte" data-reveal ${delai(2)}>
         <p class="acc-chapo">${presentation.titre}</p>
         ${presentation.paragraphes.map((p) => `<p>${p}</p>`).join("\n        ")}

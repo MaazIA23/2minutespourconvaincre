@@ -41,9 +41,9 @@ function render(data) {
       <h2>${leConcept.titre}</h2>
     </div>
     <div class="duel duel-grid reveal" aria-label="Deux orateurs, deux thèses opposées : pour et contre">
-      <figure class="duel-cote duel-pour"><img src="/assets/img/palmares/2eme-edition/geovani-de-souza.jpg" alt="Geovani de Souza au micro, 2ème édition" loading="lazy"><figcaption>Pour</figcaption></figure>
+      <figure class="duel-cote duel-pour"><img src="/assets/img/palmares/2eme-edition/geovani-de-souza.jpg" alt="Géovani DE SOUZA au micro, 2ème édition" loading="lazy"><figcaption>Pour</figcaption></figure>
       <span class="duel-vs" aria-hidden="true">VS</span>
-      <figure class="duel-cote duel-contre"><img src="/assets/img/palmares/2eme-edition/audrey-bonnialy.jpg" alt="Audrey Bonnialy au micro, 2ème édition" loading="lazy"><figcaption>Contre</figcaption></figure>
+      <figure class="duel-cote duel-contre"><img src="/assets/img/palmares/2eme-edition/audrey-bonnialy.jpg" alt="Audrey BONNIALY au micro, 2ème édition" loading="lazy"><figcaption>Contre</figcaption></figure>
     </div>
     <p class="duel-legende reveal">Un thème. <strong>Deux thèses.</strong> 120 secondes chacun pour convaincre.</p>
     <div class="prose reveal">
