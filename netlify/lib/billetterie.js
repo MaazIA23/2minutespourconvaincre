@@ -8,7 +8,8 @@
 //   candidatures/<commande> pass acheté pendant l'avant-première des candidats, puis candidature déposée (une seule par pass)
 //   depots/<commande>      garantit qu'un pass ne sert qu'à une seule candidature
 // Variables d'environnement Netlify :
-//   BILLETTERIE_TARIFS        prix en FCFA, ex. {"standard":{"prevente":8000,"vente":10000},"vip":{"prevente":18000,"vente":20000}}
+//   BILLETTERIE_TARIFS        prix en FCFA, un par pass, ex. {"candidat":10000,"essentiel":{"prevente":4000,"vente":5000},"premium":10000,"vip":20000}
+//                             (un nombre seul = même prix en prévente et en vente)
 //   BILLETTERIE_MOT_DE_PASSE  mot de passe de l'espace billetterie
 //   BILLETTERIE_CODE_ACCUEIL  code de la page de contrôle (équipe d'accueil)
 //   BILLETTERIE_TEST          « candidats », « prevente » ou « vente » : ouvre la billetterie hors dates, billets marqués TEST
@@ -40,12 +41,25 @@ function egal(saisi, attendu) {
   return crypto.timingSafeEqual(a, b);
 }
 
+// Tarifs lus dans BILLETTERIE_TARIFS ; chaque pass a un prix de vente, la prévente reprend ce prix si elle n'est pas précisée.
 function tarifs() {
   try {
-    const t = JSON.parse(process.env.BILLETTERIE_TARIFS || "");
-    return CATEGORIES.every((c) => t[c] && t[c].prevente > 0 && t[c].vente > 0) ? t : null;
+    const brut = JSON.parse(process.env.BILLETTERIE_TARIFS || "");
+    const t = {};
+    for (const c of CATEGORIES) {
+      const v = brut[c];
+      const vente = typeof v === "number" ? v : v && v.vente;
+      const prevente = typeof v === "number" ? v : v && (v.prevente || v.vente);
+      if (!(vente > 0 && prevente > 0)) return null;
+      t[c] = { vente, prevente };
+    }
+    return t;
   } catch (err) { return null; }
 }
+
+// Un pass n'est vendu que pendant ses périodes (le Pass Candidat pendant les candidatures, les autres ensuite).
+const disponible = (categorie, p) => !!(config.categories[categorie] && (config.categories[categorie].periodes || []).includes(p));
+const categoriesDisponibles = (p) => CATEGORIES.filter((c) => disponible(c, p));
 
 const modeTest = () => (["candidats", "prevente", "vente"].includes(process.env.BILLETTERIE_TEST) ? process.env.BILLETTERIE_TEST : null);
 
@@ -62,10 +76,16 @@ function periode(maintenant = new Date()) {
   return "fermee";
 }
 
+// Nom d'une catégorie, même ancienne (billets d'essai créés avant le passage aux 4 passes).
+const nomCategorie = (categorie) => (config.categories[categorie] ? config.categories[categorie].nom : String(categorie || ""));
+
+// « Pass Essentiel », « Pass VIP »… (le Pass Candidat porte déjà le mot).
+const nomPass = (categorie) => { const n = config.categories[categorie] ? config.categories[categorie].nom : categorie; return /^Pass /.test(n) ? n : `Pass ${n}`; };
+
 const libelleTarif = { candidats: "Pass candidat", prevente: "Prévente", vente: "Plein tarif", invitation: "Invitation" };
 
-// Prix unitaire d'une catégorie pour la période ; l'avant-première des candidats reprend un tarif existant.
-const prixPeriode = (t, categorie, p) => t[categorie][p === "candidats" ? config.candidats.tarif : p];
+// Prix unitaire d'un pass pour la période (la période des candidatures applique le prix de vente).
+const prixPeriode = (t, categorie, p) => t[categorie][p === "prevente" ? "prevente" : "vente"];
 
 const lienDepot = (idCommande) => `${SITE_URL}/candidature/?pass=${idCommande}#formulaire`;
 
@@ -133,13 +153,12 @@ async function creerBillets(store, { categorie, type, tarif, prix, titulaires, c
 // ---------- E-mails ----------
 
 function blocBillet(b) {
-  const cat = config.categories[b.categorie];
   const ev = config.evenement;
   const qr = `${SITE_URL}/.netlify/functions/billetterie-billet?n=${encodeURIComponent(b.numero)}&c=${b.cle}&format=qr`;
   return `<tr><td style="padding:8px 32px 14px">
   <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="border:2px solid #071487;border-radius:14px">
     <tr><td style="padding:14px 18px 4px;font-family:Arial,Helvetica,sans-serif">
-      <p style="margin:0;font-size:12px;letter-spacing:2px;text-transform:uppercase;color:#b8892a;font-weight:700">${b.type === "invitation" ? "Invitation " : "Billet "}${cat.nom}</p>
+      <p style="margin:0;font-size:12px;letter-spacing:2px;text-transform:uppercase;color:#b8892a;font-weight:700">${b.type === "invitation" ? `Invitation · ${nomPass(b.categorie)}` : nomPass(b.categorie)}</p>
       <p style="margin:6px 0 2px;font-size:22px;font-weight:700;color:#071487">${echappe(b.prenom)} ${echappe(b.nom.toUpperCase())}</p>
       <p style="margin:0;font-size:14px;color:#1d1f33">${ev.date} · ${ev.lieu} (${ev.salle})</p>
       <p style="margin:4px 0 0;font-size:13px;color:#6b6f85">Billet n° ${b.numero} · ${libelleTarif[b.type === "invitation" ? "invitation" : b.tarif]}</p>
@@ -183,7 +202,7 @@ function emailBillets(billets, { invitation = false, candidature = null } = {}) 
   const sujet = invitation
     ? `Votre invitation · Grande finale de Deux Minutes Pour Convaincre`
     : `${plusieurs ? "Vos billets" : "Votre billet"} · Grande finale de Deux Minutes Pour Convaincre`;
-  const texteBlocs = billets.map((b) => `${b.type === "invitation" ? "Invitation" : "Billet"} ${config.categories[b.categorie].nom} · ${b.prenom} ${b.nom} · n° ${b.numero}\n${lienBillet(b)}`).join("\n\n");
+  const texteBlocs = billets.map((b) => `${b.type === "invitation" ? "Invitation · " : ""}${nomPass(b.categorie)} · ${b.prenom} ${b.nom} · n° ${b.numero}\n${lienBillet(b)}`).join("\n\n");
   return {
     subject: sujet,
     ...gabarit(titre, paragraphes, null, "La scène qui révèle les orateurs.", {
@@ -262,7 +281,7 @@ async function finaliserCommande(store, idCommande, transaction) {
       });
     }
     await envoyerEmail({ to: [commande.acheteur.email], ...emailBillets(billets, { candidature: commande.candidature ? idCommande : null }) });
-    await notifierEquipe(`Billetterie : ${billets.length} ${commande.candidature ? "pass candidat" : "billet(s)"} ${config.categories[commande.categorie].nom} vendu(s)${modeTest() || commande.essai ? " [TEST]" : ""}`, [
+    await notifierEquipe(`Billetterie : ${billets.length} ${nomPass(commande.categorie)} vendu(s)${modeTest() || commande.essai ? " [TEST]" : ""}`, [
       `Acheteur : ${commande.acheteur.prenom} ${commande.acheteur.nom} (${commande.acheteur.email}, ${commande.acheteur.whatsapp})`,
       `Fonction : ${commande.acheteur.fonction || "non indiquée"}`,
       `Billets : ${billets.map((b) => `${b.numero} ${b.prenom} ${b.nom}`).join(", ")}`,
@@ -277,6 +296,6 @@ async function finaliserCommande(store, idCommande, transaction) {
 }
 
 module.exports = {
-  config, CATEGORIES, magasin, reponse, lireCorps, egal, tarifs, modeTest, periode, libelleTarif, prixPeriode, lienDepot, lienBillet, notifierEquipe,
+  config, CATEGORIES, disponible, categoriesDisponibles, nomPass, nomCategorie, magasin, reponse, lireCorps, egal, tarifs, modeTest, periode, libelleTarif, prixPeriode, lienDepot, lienBillet, notifierEquipe,
   majIndex, lireIndex, placesRestantes, propre, emailValide, creerBillets, emailBillets, envoyerEmail, fedapay, finaliserCommande,
 };

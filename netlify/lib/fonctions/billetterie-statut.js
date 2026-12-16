@@ -23,7 +23,7 @@ exports.handler = async function (event) {
     return B.reponse(200, { statut: echec ? "echec" : "attente" });
   }
   const billets = commande.billets.map((b, i) => ({
-    numero: b.numero, categorie: B.config.categories[commande.categorie].nom,
+    numero: b.numero, categorie: B.nomCategorie(commande.categorie),
     prenom: commande.titulaires[i].prenom, nom: commande.titulaires[i].nom,
     lien: `/billet/?n=${encodeURIComponent(b.numero)}&c=${b.cle}`,
   }));

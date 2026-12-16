@@ -23,7 +23,7 @@
     "eyebrow": "Votre parcours candidat",
     "titre": "Comment ça se passe",
     "etapes": [
-      { "titre": "J'obtiens mon pass", "description": "Standard ou VIP : ma place pour la finale est garantie." },
+      { "titre": "J'obtiens mon Pass Candidat", "description": "Il comprend l'étude de ma candidature par le jury et ma place à la grande finale." },
       { "titre": "Je candidate", "description": "En vidéo, sur un thème de mon choix." },
       { "titre": "Je suis présélectionné(e)" },
       { "titre": "Je me prépare", "description": "Coaching, accompagnement, sessions de formation." },
@@ -52,7 +52,7 @@
   },
   "dateOuvertureCandidatures": "15 janvier 2027",
   "dateOuvertureCandidaturesISO": "2027-01-15T00:00:00",
-  "dateLimiteCandidatures": "30 janvier 2027 à 23h59",
+  "dateLimiteCandidatures": "15 février 2027 à 23h59",
   "ctaSubmit": "Envoyer ma candidature",
   "listeAttente": {
     "titre": "Les candidatures ne sont pas encore ouvertes",

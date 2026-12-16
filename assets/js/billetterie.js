@@ -32,7 +32,7 @@
     var bouton = $("billetterie-payer");
     var candidat = false;
 
-    function categorie() { var c = form.querySelector('input[name="categorie"]:checked'); return c ? c.value : "standard"; }
+    function categorie() { var c = form.querySelector('input[name="categorie"]:checked'); return c ? c.value : ""; }
 
     function majInvites() {
       var n = parseInt(quantite.value, 10) || 1;
@@ -56,8 +56,8 @@
       var c = infos.categories[categorie()];
       var total = c.prix * n;
       $("billetterie-total").innerHTML = candidat
-        ? "Pass " + echappe(c.nom) + " : <strong>" + fcfa(c.prix) + "</strong>"
-        : n + " billet" + (n > 1 ? "s" : "") + " " + echappe(c.nom) + " × " + fcfa(c.prix) + " = <strong>" + fcfa(total) + "</strong>";
+        ? echappe(c.nom) + " : <strong>" + fcfa(c.prix) + "</strong>"
+        : n + " Pass " + echappe(c.nom) + " à " + fcfa(c.prix) + " = <strong>" + fcfa(total) + "</strong>";
       bouton.textContent = (candidat ? "Payer mon pass " : "Payer ") + fcfa(total);
     }
 
@@ -79,8 +79,14 @@
         $("billetterie-email-aide").textContent = "Votre pass y sera envoyé dès le paiement confirmé, avec le lien vers votre candidature.";
         $("billetterie-eligibilite").hidden = false; $("acheteur-eligible").required = true;
         $("billetterie-cgv-texte").innerHTML = 'J\'ai lu et j\'accepte les <a href="/conditions-de-vente/" target="_blank" rel="noopener">conditions générales de vente</a>. Mon pass est mon billet nominatif pour la grande finale : ma place est garantie, que je sois sélectionné(e) ou non, et il n\'est pas remboursable, sauf annulation de l\'événement.';
-        form.querySelectorAll(".formule-choix").forEach(function (s) { s.textContent = s.textContent.replace("Choisir", "Choisir le pass"); });
       }
+      // Seuls les passes en vente pendant la période restent visibles (Pass Candidat pendant les candidatures, les autres ensuite).
+      form.querySelectorAll('input[name="categorie"]').forEach(function (input) {
+        var enVente = !!d.categories[input.value];
+        input.closest(".formule").hidden = !enVente;
+        input.disabled = !enVente;
+        if (!enVente) input.checked = false;
+      });
       Object.keys(d.categories).forEach(function (cle) {
         var c = d.categories[cle];
         var prix = form.querySelector('[data-prix="' + cle + '"]');
@@ -230,7 +236,7 @@
     var polices = ["800 58px Poppins", "700 30px Poppins", "600 20px Poppins", "500 20px Poppins"].map(function (p) { return document.fonts ? document.fonts.load(p) : Promise.resolve(); });
     return Promise.all([chargerImage("/assets/img/billet/logo-blanc.png"), chargerImage(qrSrc)].concat(polices)).then(function (res) {
       var logo = res[0], qr = res[1];
-      var cat = b.categorie.toUpperCase();
+      var cat = b.categorie.replace(/^Pass /, "").toUpperCase();
 
       ctx.save();
       rectArrondi(ctx, 0, 0, W, H, 36); ctx.clip();
@@ -412,7 +418,7 @@
         return "<tr><td>" + echappe(b.numero) + "</td><td>" + echappe(b.prenom + " " + b.nom.toUpperCase()) + "</td><td>" + echappe(d.categories[b.categorie]) + (b.type === "invitation" ? " (invitation)" : "") + "</td><td>" + (b.whatsapp ? '<a href="https://wa.me/' + b.whatsapp.replace(/[^\d]/g, "") + '" target="_blank" rel="noopener">' + echappe(b.whatsapp) + "</a>" : "") + "</td></tr>";
       }).join("") || '<tr><td colspan="4">Tout le monde est arrivé.</td></tr>';
       $("espace-refus").innerHTML = d.refus.map(function (r) {
-        return "<tr><td>" + heure(r.le) + "</td><td>" + echappe({ vip: "Porte VIP", standard: "Porte Standard" }[r.porte] || "Accueil") + "</td><td>" + echappe(motifs[r.motif] || r.motif) + "</td><td>" + echappe(r.numero) + "</td><td>" + echappe(r.nom || "") + "</td></tr>";
+        return "<tr><td>" + heure(r.le) + "</td><td>" + echappe({ dediee: "Entrée dédiée", principale: "Entrée principale", vip: "Porte VIP", standard: "Porte Standard" }[r.porte] || "Accueil") + "</td><td>" + echappe(motifs[r.motif] || r.motif) + "</td><td>" + echappe(r.numero) + "</td><td>" + echappe(r.nom || "") + "</td></tr>";
       }).join("") || '<tr><td colspan="5">Aucune tentative refusée.</td></tr>';
     }
 
@@ -645,7 +651,7 @@
     var code = memoire("2mpc-accueil-code"), porte = memoire("2mpc-accueil-porte") || "";
     var video = $("controle-video"), canvas = $("controle-canvas"), ctx = canvas.getContext("2d", { willReadFrequently: true });
     var detecteur = null, flux = null, pause = false, dernier = "", dernierLe = 0, retour = null;
-    var nomsPortes = { vip: "Porte VIP", standard: "Porte Standard", "": "Accueil unique" };
+    var nomsPortes = { dediee: "Entrée dédiée (Premium et VIP)", principale: "Entrée principale (Candidats et Essentiel)", "": "Accueil unique" };
 
     function compteur(c) { if (c) $("controle-compteur").textContent = c.entrees + " entrée" + (c.entrees > 1 ? "s" : "") + " sur " + c.total + " billets"; }
 

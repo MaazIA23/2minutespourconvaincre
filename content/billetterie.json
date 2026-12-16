@@ -1,20 +1,18 @@
 {
   "_comment": "Billetterie de la 3ème édition. Les prix ne sont PAS ici (dépôt public) : ils sont dans la variable Netlify BILLETTERIE_TARIFS. Heures de Cotonou (UTC+1).",
-  "_candidats": "Avant-première réservée aux candidats (parcours « pass puis candidature ») : un seul pass par commande, tarif pris dans BILLETTERIE_TARIFS à la clé indiquée (« prevente » ou « vente »).",
+  "_candidats": "Période des candidatures : seul le Pass Candidat est en vente (un pass par commande, à son nom), puis le formulaire de candidature. Les passes du public (Essentiel, Premium, VIP) ne sont vendus qu'à partir de l'ouverture au public.",
   "candidats": {
     "ouverture": "2027-01-15T00:00:00+01:00",
-    "fermeture": "2027-01-30T23:59:59+01:00",
+    "fermeture": "2027-02-15T23:59:59+01:00",
     "ouvertureTexte": "vendredi 15 janvier 2027",
-    "fermetureTexte": "samedi 30 janvier 2027 à 23h59",
-    "tarif": "vente"
+    "fermetureTexte": "lundi 15 février 2027 à 23h59"
   },
-  "ouverture": "2027-02-01T00:00:00+01:00",
-  "finPrevente": "2027-02-07T23:59:59+01:00",
-  "fermeture": "2027-02-28T23:59:59+01:00",
-  "ouvertureTexte": "lundi 1er février 2027",
-  "finPreventeTexte": "dimanche 7 février 2027",
-  "fermetureTexte": "dimanche 28 février 2027",
-  "_places": "Salle de 300 places : 200 Standard (50 pass candidats + 150 billets) et 100 VIP (50 billets + environ 50 invitations, qui comptent dans les places de leur catégorie).",
+  "ouverture": "2027-03-01T00:00:00+01:00",
+  "finPrevente": "2027-03-14T23:59:59+01:00",
+  "fermeture": "2027-06-30T23:59:59+01:00",
+  "ouvertureTexte": "lundi 1er mars 2027",
+  "finPreventeTexte": "dimanche 14 mars 2027",
+  "fermetureTexte": "mercredi 30 juin 2027",
   "maxParCommande": 10,
   "_ficheGoogle": "Mettre ficheGoogleActive à true quand la date et le lieu sont officiels : la fiche « Événement » (date, lieu, billetterie) est alors ajoutée à l'accueil et à la billetterie pour Google.",
   "ficheGoogleActive": false,
@@ -26,31 +24,86 @@
     "salle": "Salle bleue"
   },
   "categories": {
-    "standard": {
-      "nom": "Standard",
-      "prefixe": "S",
-      "sousTitre": "Accès à la grande finale",
-      "places": 200,
+    "candidat": {
+      "nom": "Pass Candidat",
+      "prefixe": "C",
+      "periodes": [
+        "candidats"
+      ],
+      "sousTitre": "Candidature · Grande finale",
+      "places": null,
       "avantages": [
+        "Étude de votre candidature par le jury",
         "Accès à la grande finale",
         "Cocktail de clôture",
-        "Badge et goodies personnalisés"
+        "Attestation de participation",
+        "Photo souvenir, pin's officiel et goodies"
+      ],
+      "porte": "principale"
+    },
+    "essentiel": {
+      "nom": "Essentiel",
+      "prefixe": "E",
+      "periodes": [
+        "prevente",
+        "vente"
+      ],
+      "porte": "principale",
+      "sousTitre": "Accès à la grande finale",
+      "places": null,
+      "avantages": [
+        "Accès à la grande finale",
+        "Pin's officiel et goodies"
+      ]
+    },
+    "premium": {
+      "nom": "Premium",
+      "prefixe": "P",
+      "periodes": [
+        "prevente",
+        "vente"
+      ],
+      "porte": "dediee",
+      "sousTitre": "Entrée dédiée · Zone Premium",
+      "places": null,
+      "avantages": [
+        "Accès à la grande finale",
+        "Pin's officiel et goodies",
+        "Entrée dédiée",
+        "Zone Premium"
       ]
     },
     "vip": {
       "nom": "VIP",
       "prefixe": "V",
-      "sousTitre": "Entrée dédiée · Espace VIP · Accès aux personnalités",
-      "places": 100,
+      "periodes": [
+        "prevente",
+        "vente"
+      ],
+      "porte": "dediee",
+      "sousTitre": "Premiers rangs · Cocktail · Accès aux personnalités",
+      "places": null,
       "avantages": [
         "Accès à la grande finale",
+        "Pin's officiel et goodies",
+        "Entrée dédiée",
+        "Zone Premium",
+        "Places aux premiers rangs",
         "Cocktail de clôture",
-        "Badge VIP et goodies personnalisés",
-        "Entrée et file dédiées",
-        "Espace VIP",
-        "Accès privilégié aux panélistes et personnalités"
+        "Accès privilégié aux personnalités"
       ]
     }
   },
-  "_places": "Nombre de places par catégorie, invitations comprises (null = pas de limite). Jauge indicative fixée par la cliente : 200 Standard, 150 VIP."
+  "_datesPublic": "À CONFIRMER : dates provisoires de la billetterie publique (après la clôture des candidatures). La pause (content/site.json) empêche toute ouverture tant qu'elle est active.",
+  "_places": "Nombre de places par pass, invitations comprises (null = pas de limite). À FIXER quand la salle de la finale sera connue.",
+  "portes": {
+    "dediee": {
+      "nom": "Entrée dédiée",
+      "detail": "Premium et VIP"
+    },
+    "principale": {
+      "nom": "Entrée principale",
+      "detail": "Candidats et Essentiel"
+    }
+  }
 }

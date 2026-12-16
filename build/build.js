@@ -278,20 +278,25 @@ function main() {
   );
 
   // Vote « Coup de cœur du public » : absent du menu ; indexé seulement une fois les finalistes annoncés.
+  // Pendant la pause de la 3ème édition, la page affiche un simple avis (aucune date) et sort du plan du site.
   const vote = require("./pages/vote.js");
+  const voteEnPause = require("./pause").actif();
+  const voteVisible = data.vote.finalistes.length && !voteEnPause;
   writePage(
     "vote",
     renderLayout(data, {
       title: "Vote Coup de cœur du public",
       activeSlug: "vote",
-      description: `Votez gratuitement pour votre finaliste préféré de Deux Minutes Pour Convaincre, une voix par jour jusqu'au ${data.vote.fermetureTexte}.`,
-      robots: data.vote.finalistes.length ? "" : "noindex, nofollow",
-      styles: ["/assets/css/vote.css"],
-      scripts: ["/assets/js/vote.js"],
-      bodyHtml: vote.render(data),
+      description: voteEnPause ? "Le vote Coup de cœur du public de Deux Minutes Pour Convaincre." : `Votez gratuitement pour votre finaliste préféré de Deux Minutes Pour Convaincre, une voix par jour jusqu'au ${data.vote.fermetureTexte}.`,
+      robots: voteVisible ? "" : "noindex, nofollow",
+      styles: voteEnPause ? [] : ["/assets/css/vote.css"],
+      scripts: voteEnPause ? [] : ["/assets/js/vote.js"],
+      bodyHtml: voteEnPause
+        ? `<section class="page-hero"><div class="container"><p class="eyebrow">Coup de cœur du public</p><h1>Le vote du public</h1><p class="page-hero-lead">Le vote Coup de cœur du public ouvrira lors de la 3ème édition, une fois les finalistes annoncés. Suivez-nous sur nos réseaux pour ne pas le manquer.</p><p><a class="btn btn-primary" href="/editions/3eme-edition/">Découvrir la 3ème édition</a></p></div></section>`
+        : vote.render(data),
     })
   );
-  if (!data.vote.finalistes.length) pagesEcrites.pop(); // pas dans le plan du site avant l'annonce des finalistes
+  if (!voteVisible) pagesEcrites.pop(); // pas dans le plan du site avant l'annonce des finalistes (ni pendant la pause)
 
   // Billetterie : pages en noindex, absentes du menu et du plan du site.
   const billetterie = require("./pages/billetterie.js");
@@ -300,7 +305,7 @@ function main() {
   writePage("billetterie/merci", renderLayout(data, { ...outil, title: "Vos billets", description: "Confirmation de votre achat de billets.", bodyHtml: billetterie.merci() }));
   writePage("billetterie/retrouver", renderLayout(data, { ...outil, title: "Retrouver mes billets", description: "Recevez à nouveau vos billets par e-mail.", bodyHtml: billetterie.retrouver() }));
   writePage("billet", renderLayout(data, { ...outil, title: "Votre billet", description: "Votre billet pour la grande finale.", bodyHtml: billetterie.billet() }));
-  writePage("espace-billetterie", renderLayout(data, { ...outil, bare: true, title: "Espace billetterie", description: "Espace billetterie.", bodyHtml: billetterie.espace() }));
+  writePage("espace-billetterie", renderLayout(data, { ...outil, bare: true, title: "Espace billetterie", description: "Espace billetterie.", bodyHtml: billetterie.espace(data) }));
   writePage("controle", renderLayout(data, { ...outil, bare: true, scripts: ["/assets/js/vendor/jsQR.js", ...outil.scripts], title: "Contrôle des billets", description: "Contrôle des billets.", bodyHtml: billetterie.controle() }));
 
   for (const [slug, title] of [
@@ -346,7 +351,7 @@ function main() {
     </div>
   </div>
 </section>`,
-  }).split("__URL_PAGE__").join(`${SITE_URL}/404.html`), "utf8");
+  }).split("__URL_PAGE__").join(`${SITE_URL}/404.html`).replace(/[\s\S]*/, (h) => require("./pause").transformer(h, "404")), "utf8");
   console.log("  ✓ 404.html");
 
   copyDir(ASSETS_DIR, path.join(PUBLIC_DIR, "assets"));

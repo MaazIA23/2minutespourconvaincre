@@ -14,7 +14,7 @@ exports.handler = async function (event) {
     const png = await QRCode.toBuffer(B.lienBillet(billet), { margin: 1, width: 360, color: { dark: "#040b52", light: "#ffffff" } });
     return { statusCode: 200, headers: { "Content-Type": "image/png", "Cache-Control": "public, max-age=31536000, immutable" }, body: png.toString("base64"), isBase64Encoded: true };
   }
-  const cat = B.config.categories[billet.categorie];
+  const cat = B.config.categories[billet.categorie] || { nom: String(billet.categorie || "") };
   return B.reponse(200, {
     numero: billet.numero, prenom: billet.prenom, nom: billet.nom, categorie: cat.nom, sousTitre: cat.sousTitre,
     invitation: billet.type === "invitation", tarif: B.libelleTarif[billet.type === "invitation" ? "invitation" : billet.tarif],

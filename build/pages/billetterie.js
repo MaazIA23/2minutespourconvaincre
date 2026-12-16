@@ -6,20 +6,24 @@ const coche = '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" strok
 function vente(data) {
   const b = data.billetterie;
   const ev = b.evenement;
-  const tous = [...new Set(Object.values(b.categories).flatMap((c) => c.avantages.map((a) => a.replace(/ VIP(?= et)/, ""))))];
+  // Passes du public comparés ligne à ligne ; le Pass Candidat (vendu seul, pendant les candidatures) liste ses propres avantages.
+  const publics = Object.keys(b.categories).filter((c) => !(b.categories[c].periodes || []).includes("candidats"));
+  const tous = [...new Set(publics.flatMap((c) => b.categories[c].avantages))];
   const formule = (cle) => {
     const c = b.categories[cle];
-    const inclus = new Set(c.avantages.map((a) => a.replace(/ VIP(?= et)/, "")));
+    const candidat = !publics.includes(cle);
+    const inclus = new Set(c.avantages);
+    const lignes = candidat ? c.avantages : tous;
     return `<label class="formule${cle === "vip" ? " formule-vip" : ""}">
-      <input type="radio" name="categorie" value="${cle}" required${cle === "standard" ? " checked" : ""}>
+      <input type="radio" name="categorie" value="${cle}" required>
       <span class="formule-carte">
-        <span class="formule-nom">${c.nom}</span>
+        <span class="formule-nom">${candidat ? c.nom : `Pass ${c.nom}`}</span>
         <span class="formule-prix" data-prix="${cle}" hidden></span>
         <span class="formule-restantes" data-restantes="${cle}" hidden></span>
         <ul class="formule-avantages">
-          ${tous.map((a) => `<li class="${inclus.has(a) ? "" : "absent"}">${inclus.has(a) ? coche : "<span aria-hidden=\"true\">–</span>"} ${cle === "vip" && a === "Badge et goodies personnalisés" ? "Badge VIP et goodies personnalisés" : a}</li>`).join("\n          ")}
+          ${lignes.map((a) => `<li class="${inclus.has(a) ? "" : "absent"}">${inclus.has(a) ? coche : "<span aria-hidden=\"true\">–</span>"} ${a}</li>`).join("\n          ")}
         </ul>
-        <span class="formule-choix">Choisir ${c.nom}</span>
+        <span class="formule-choix">Choisir ${candidat ? "ce pass" : `le Pass ${c.nom}`}</span>
       </span>
     </label>`;
   };
@@ -52,7 +56,7 @@ function vente(data) {
     <div class="billetterie-candidats" id="billetterie-candidats" hidden>
       <p class="eyebrow">Avant-première candidats</p>
       <h2>Étape 1 sur 2&nbsp;: votre pass</h2>
-      <p>La candidature est gratuite. Pour participer, il vous suffit d'obtenir votre pass pour la grande finale, Standard ou VIP&nbsp;: votre place est garantie, que vous soyez sélectionné(e) ou non. Dès votre paiement confirmé, vous recevez votre billet par e-mail et vous êtes redirigé(e) vers votre formulaire de candidature.</p>
+      <p>Pour candidater, obtenez votre Pass Candidat&nbsp;: il comprend l'étude de votre candidature par le jury et votre place à la grande finale, que vous soyez sélectionné(e) ou non. Dès votre paiement confirmé, vous recevez votre pass par e-mail et vous êtes redirigé(e) vers votre formulaire de candidature, où vous ajoutez le lien de votre vidéo.</p>
       <p class="billetterie-candidats-public">Jusqu'au ${b.candidats.fermetureTexte}, la billetterie est réservée aux candidats. Elle ouvrira au public le ${b.ouvertureTexte}.</p>
     </div>
 
@@ -60,8 +64,7 @@ function vente(data) {
       <p class="billetterie-prevente" id="billetterie-prevente" hidden>Prévente : tarif réduit jusqu'au ${b.finPreventeTexte}.</p>
       <fieldset class="formules">
         <legend class="sr-only">Choisissez votre formule</legend>
-        ${formule("standard")}
-        ${formule("vip")}
+        ${Object.keys(b.categories).map(formule).join("\n        ")}
       </fieldset>
 
       <div class="contact-form billetterie-coordonnees">
@@ -167,7 +170,7 @@ function billet() {
 `;
 }
 
-function espace() {
+function espace(data) {
   return `
 <section class="outil">
   <div class="outil-tete"><img src="/assets/img/logo-640.png" alt="Deux Minutes Pour Convaincre"><span>Espace billetterie</span></div>
@@ -243,7 +246,7 @@ function espace() {
       <form class="outil-formulaire" id="espace-inviter">
         <p>L'invité reçoit son invitation nominative par e-mail, avec son QR code. Sans e-mail, copiez le lien et envoyez-le par WhatsApp.</p>
         <label>Catégorie
-          <select name="categorie"><option value="standard">Invitation Standard</option><option value="vip">Invitation VIP</option></select></label>
+          <select name="categorie">${Object.keys(data.billetterie.categories).filter((c) => c !== "candidat").map((c) => `<option value="${c}"${c === "vip" ? " selected" : ""}>Invitation · Pass ${data.billetterie.categories[c].nom}</option>`).join("")}</select></label>
         <label>Prénom <input name="prenom" required maxlength="60"></label>
         <label>Nom <input name="nom" required maxlength="60"></label>
         <label>E-mail (facultatif) <input name="email" type="email" maxlength="120"></label>
@@ -268,9 +271,9 @@ function controle() {
     <input type="password" id="controle-code" inputmode="numeric" autocomplete="off" required>
     <label for="controle-porte">Votre poste</label>
     <select id="controle-porte">
-      <option value="vip">Porte VIP (file de gauche)</option>
-      <option value="standard">Porte Standard (file de droite)</option>
-      <option value="">Accueil unique (toutes catégories)</option>
+      <option value="dediee">Entrée dédiée (Premium et VIP)</option>
+      <option value="principale">Entrée principale (Candidats et Essentiel)</option>
+      <option value="">Accueil unique (tous les passes)</option>
     </select>
     <button type="submit" class="btn btn-primary">Commencer</button>
     <p class="form-note" id="controle-connexion-note" role="status"></p>

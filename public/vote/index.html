@@ -4,14 +4,15 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Vote Coup de cœur du public | Deux Minutes Pour Convaincre</title>
-<meta name="description" content="Votez gratuitement pour votre finaliste préféré de Deux Minutes Pour Convaincre, une voix par jour jusqu'au samedi 20 mars 2027 à 19h.">
+<meta name="description" content="Le vote Coup de cœur du public de Deux Minutes Pour Convaincre.">
+<meta name="robots" content="noindex, nofollow">
 <link rel="canonical" href="https://2minpourconvaincre.com/vote/">
 <meta name="theme-color" content="#071487">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="fr_FR">
 <meta property="og:site_name" content="Deux Minutes Pour Convaincre">
 <meta property="og:title" content="Vote Coup de cœur du public | Deux Minutes Pour Convaincre">
-<meta property="og:description" content="Votez gratuitement pour votre finaliste préféré de Deux Minutes Pour Convaincre, une voix par jour jusqu'au samedi 20 mars 2027 à 19h.">
+<meta property="og:description" content="Le vote Coup de cœur du public de Deux Minutes Pour Convaincre.">
 <meta property="og:url" content="https://2minpourconvaincre.com/vote/">
 <meta property="og:image" content="https://2minpourconvaincre.com/assets/img/partage-2mpc-v2.jpg">
 <meta property="og:image:width" content="1200">
@@ -25,7 +26,6 @@
 <link rel="preload" href="/assets/fonts/poppins-latin-800-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/assets/css/style.css">
 <link rel="stylesheet" href="/assets/css/charte-v2.css">
-<link rel="stylesheet" href="/assets/css/vote.css">
 <script>
   // Google Analytics ne se charge qu'après accord de l'internaute (bandeau cookies, voir assets/js/main.js).
   window.dataLayer = window.dataLayer || [];
@@ -80,99 +80,7 @@
   </div>
 </header>
 <main id="main">
-
-<section class="page-hero vote-hero">
-  <div class="container">
-    <p class="eyebrow">3<sup>ème</sup>&nbsp;Édition · Vote en ligne gratuit</p>
-    <h1>Coup de cœur du public</h1>
-    <p class="page-hero-lead">Votez pour le finaliste qui vous a le plus convaincu. Vous disposez d'une voix par jour, jusqu'au samedi 20 mars 2027 à 19h. Le trophée « Coup de cœur du public » sera remis lors de la grande finale.</p>
-    <p class="vote-compteur" id="vote-compteur" hidden><strong id="vote-total">0</strong> voix déjà exprimées</p>
-  </div>
-</section>
-
-<section class="section vote-section" id="vote" data-ouverture="2027-02-22T00:00:00+01:00" data-fermeture="2027-03-20T19:00:00+01:00" data-essai="1">
-  <div class="container">
-    <p class="vote-etat" id="vote-avant" hidden>Le vote ouvrira le <strong>lundi 22 février 2027</strong>, dès l'annonce des huit finalistes. Revenez nous voir à cette date !</p>
-    <p class="vote-etat" id="vote-ferme" hidden>Le vote est clos depuis le samedi 20 mars 2027 à 19h. Merci pour votre participation ! Le Coup de cœur du public sera révélé lors de la grande finale.</p>
-    <p class="vote-etat" id="vote-masques" hidden>Les scores sont désormais masqués : le Coup de cœur du public sera révélé le soir de la grande finale. Le vote reste ouvert jusqu'au samedi 20 mars 2027 à 19h !</p>
-    <p class="vote-etat vote-essai" id="vote-essai" hidden>Mode essai : les voix sont marquées TEST et seront effacées avant l'ouverture.</p>
-
-    <div class="vote-grille" id="vote-grille">
-      <article class="vote-carte" id="finaliste-test-1" data-finaliste="test-1" data-nom="Finaliste Test 1" data-prenom="Finaliste">
-      <div class="vote-photo"><img src="/assets/img/palmares/2eme-edition/anita-dadele.jpg" alt="Finaliste Test 1" loading="lazy"></div>
-      <p class="vote-prenom">Finaliste</p>
-      <p class="vote-nom">Test 1</p>
-      <p class="vote-score" hidden><strong>0</strong> voix</p>
-      
-      <button type="button" class="btn btn-primary vote-choisir">Voter pour Finaliste</button>
-    </article>
-      <article class="vote-carte" id="finaliste-test-2" data-finaliste="test-2" data-nom="Finaliste Test 2" data-prenom="Finaliste">
-      <div class="vote-photo"><img src="/assets/img/palmares/2eme-edition/geovani-de-souza.jpg" alt="Finaliste Test 2" loading="lazy"></div>
-      <p class="vote-prenom">Finaliste</p>
-      <p class="vote-nom">Test 2</p>
-      <p class="vote-score" hidden><strong>0</strong> voix</p>
-      
-      <button type="button" class="btn btn-primary vote-choisir">Voter pour Finaliste</button>
-    </article>
-      <article class="vote-carte" id="finaliste-test-3" data-finaliste="test-3" data-nom="Finaliste Test 3" data-prenom="Finaliste">
-      <div class="vote-photo"><img src="/assets/img/palmares/2eme-edition/liliane-agyemang.jpg" alt="Finaliste Test 3" loading="lazy"></div>
-      <p class="vote-prenom">Finaliste</p>
-      <p class="vote-nom">Test 3</p>
-      <p class="vote-score" hidden><strong>0</strong> voix</p>
-      
-      <button type="button" class="btn btn-primary vote-choisir">Voter pour Finaliste</button>
-    </article>
-    </div>
-
-    <div class="vote-regles">
-      <h2>Comment voter&nbsp;?</h2>
-      <ol>
-        <li><strong>Choisissez votre finaliste</strong> et indiquez votre prénom, votre nom, votre e-mail et votre pays.</li>
-        <li><strong>Confirmez votre vote</strong> grâce au lien reçu par e-mail. Votre voix compte dès que vous cliquez.</li>
-        <li><strong>Revenez chaque jour</strong> : depuis le même appareil, vous revotez en un clic, sans nouvelle confirmation.</li>
-        <li><strong>Suivez les scores</strong> jusqu'au mercredi 17 mars 2027 : ils sont ensuite masqués jusqu'à la révélation, le soir de la grande finale.</li>
-      </ol>
-      <p class="vote-note">Le vote en ligne est distinct du vote du public en salle et n'entre pas dans les notes du jury. Les voix obtenues de manière frauduleuse (votes automatisés, adresses fictives ou multiples) sont annulées.</p>
-    </div>
-  </div>
-</section>
-
-<dialog class="vote-dialogue" id="vote-dialogue" aria-labelledby="vote-dialogue-titre">
-  <button type="button" class="vote-fermer" id="vote-fermer" aria-label="Fermer">×</button>
-  <h2 id="vote-dialogue-titre">Votre vote pour <span id="vote-choix"></span></h2>
-
-  <div id="vote-rapide" hidden>
-    <p>Vous votez en tant que <strong id="vote-qui"></strong>.</p>
-    <button type="button" class="btn btn-primary btn-lg btn-block" id="vote-rapide-ok">Voter maintenant</button>
-    <button type="button" class="lien-cookies vote-pas-moi" id="vote-pas-moi">Ce n'est pas moi</button>
-  </div>
-
-  <form id="vote-form" novalidate>
-    <div class="form-row-pair">
-      <div class="form-row"><label for="vote-prenom">Prénom</label><input type="text" id="vote-prenom" maxlength="60" autocomplete="given-name" required></div>
-      <div class="form-row"><label for="vote-nom">Nom</label><input type="text" id="vote-nom" maxlength="60" autocomplete="family-name" required></div>
-    </div>
-    <div class="form-row"><label for="vote-email">E-mail</label><input type="email" id="vote-email" maxlength="120" autocomplete="email" required><small class="form-hint">Vous y recevrez le lien pour confirmer votre vote.</small></div>
-    <div class="form-row"><label for="vote-pays">Pays</label>
-      <select id="vote-pays" required><option value="">Choisissez votre pays</option><option>Bénin</option><option>Togo</option><option>Côte d'Ivoire</option><option>Sénégal</option><option>Burkina Faso</option><option>Niger</option><option>Mali</option><option>Nigeria</option><option>Ghana</option><option>Cameroun</option><option>Gabon</option><option>Congo</option><option>République démocratique du Congo</option><option>Guinée</option><option>Tchad</option><option>Centrafrique</option><option>Madagascar</option><option>Rwanda</option><option>Burundi</option><option>Mauritanie</option><option>Maroc</option><option>Algérie</option><option>Tunisie</option><option>Égypte</option><option>Afrique du Sud</option><option>Djibouti</option><option>Comores</option><option>Maurice</option><option>Haïti</option><option>France</option><option>Belgique</option><option>Suisse</option><option>Luxembourg</option><option>Canada</option><option>États-Unis</option><option>Royaume-Uni</option><option>Allemagne</option><option>Italie</option><option>Espagne</option><option>Chine</option><option>Émirats arabes unis</option><option value="autre">Autre pays</option></select>
-      <input type="text" id="vote-pays-autre" maxlength="60" placeholder="Indiquez votre pays" hidden>
-    </div>
-    <label class="form-case"><input type="checkbox" id="vote-actualites"> <span>J'accepte de recevoir les actualités de Deux Minutes Pour Convaincre (facultatif).</span></label>
-    <p class="vote-mention">Vos données servent à vérifier votre vote (une voix par jour) et à établir des statistiques. Elles ne sont jamais vendues. <a href="/confidentialite/#vote" target="_blank" rel="noopener">En savoir plus</a></p>
-    <button type="submit" class="btn btn-primary btn-lg btn-block" id="vote-envoyer">Recevoir mon lien de confirmation</button>
-  </form>
-  <p class="vote-message" id="vote-message" role="status" aria-live="polite"></p>
-
-  <div class="vote-partage" id="vote-partage" hidden>
-    <p>Partagez le vote autour de vous :</p>
-    <div class="vote-partage-boutons">
-      <a class="btn btn-outline" data-partage="whatsapp" target="_blank" rel="noopener">WhatsApp</a>
-      <a class="btn btn-outline" data-partage="facebook" target="_blank" rel="noopener">Facebook</a>
-      <button type="button" class="btn btn-outline" data-partage="copier">Copier le lien</button>
-    </div>
-  </div>
-</dialog>
-
+<section class="page-hero"><div class="container"><p class="eyebrow">Coup de cœur du public</p><h1>Le vote du public</h1><p class="page-hero-lead">Le vote Coup de cœur du public ouvrira lors de la 3ème édition, une fois les finalistes annoncés. Suivez-nous sur nos réseaux pour ne pas le manquer.</p><p><a class="btn btn-primary" href="/editions/3eme-edition/">Découvrir la 3ème édition</a></p></div></section>
 </main>
 
 <footer class="site-footer">
@@ -253,6 +161,5 @@
 </a>
 <button type="button" id="back-to-top" class="back-to-top" aria-label="Remonter en haut de la page">↑</button>
 <script src="/assets/js/main.js"></script>
-<script src="/assets/js/vote.js"></script>
 </body>
 </html>
