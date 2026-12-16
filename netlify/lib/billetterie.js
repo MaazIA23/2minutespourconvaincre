@@ -8,7 +8,7 @@
 //   candidatures/<commande> pass acheté pendant l'avant-première des candidats, puis candidature déposée (une seule par pass)
 //   depots/<commande>      garantit qu'un pass ne sert qu'à une seule candidature
 // Variables d'environnement Netlify :
-//   BILLETTERIE_TARIFS        prix en FCFA, un par pass, ex. {"candidat":10000,"essentiel":{"prevente":4000,"vente":5000},"premium":10000,"vip":20000}
+//   BILLETTERIE_TARIFS        prix en FCFA, un par pass, ex. {"candidat":10000,"essentiel":5000,"premium":10000,"vip":20000}
 //                             (un nombre seul = même prix en prévente et en vente)
 //   BILLETTERIE_MOT_DE_PASSE  mot de passe de l'espace billetterie
 //   BILLETTERIE_CODE_ACCUEIL  code de la page de contrôle (équipe d'accueil)
@@ -71,7 +71,7 @@ function periode(maintenant = new Date()) {
   if (maintenant < new Date(config.candidats.ouverture)) return "avant";
   if (maintenant <= new Date(config.candidats.fermeture)) return "candidats";
   if (maintenant < new Date(config.ouverture)) return "avant";
-  if (maintenant <= new Date(config.finPrevente)) return "prevente";
+  if (config.finPrevente && maintenant <= new Date(config.finPrevente)) return "prevente"; // pas de prévente sans finPrevente
   if (maintenant <= new Date(config.fermeture)) return "vente";
   return "fermee";
 }

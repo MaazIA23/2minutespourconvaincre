@@ -45,7 +45,7 @@ function vente(data) {
     <div class="billetterie-etat" id="billetterie-avant" hidden>
       <p class="eyebrow">Bientôt</p>
       <h2>La billetterie ouvre au public le ${b.ouvertureTexte}.</h2>
-      <p>Une prévente à tarif réduit aura lieu jusqu'au ${b.finPreventeTexte}. Suivez-nous sur nos réseaux pour ne pas manquer l'ouverture.</p>
+      <p>Suivez-nous sur nos réseaux pour ne pas manquer l'ouverture.</p>
       <p id="billetterie-avant-candidats" hidden>Vous souhaitez candidater&nbsp;? Les candidats obtiennent leur pass en avant-première, du ${b.candidats.ouvertureTexte} au ${b.candidats.fermetureTexte}, depuis la page <a href="/candidature/">Candidature</a>.</p>
     </div>
     <div class="billetterie-etat" id="billetterie-fermee" hidden>
@@ -61,7 +61,7 @@ function vente(data) {
     </div>
 
     <form id="billetterie-form" class="billetterie-form" novalidate hidden>
-      <p class="billetterie-prevente" id="billetterie-prevente" hidden>Prévente : tarif réduit jusqu'au ${b.finPreventeTexte}.</p>
+      ${b.finPreventeTexte ? `<p class="billetterie-prevente" id="billetterie-prevente" hidden>Prévente : tarif réduit jusqu'au ${b.finPreventeTexte}.</p>` : `<p id="billetterie-prevente" hidden></p>`}
       <fieldset class="formules">
         <legend class="sr-only">Choisissez votre formule</legend>
         ${Object.keys(b.categories).map(formule).join("\n        ")}
@@ -271,8 +271,8 @@ function controle() {
     <input type="password" id="controle-code" inputmode="numeric" autocomplete="off" required>
     <label for="controle-porte">Votre poste</label>
     <select id="controle-porte">
-      <option value="dediee">Entrée dédiée (Premium et VIP)</option>
-      <option value="principale">Entrée principale (Candidats et Essentiel)</option>
+      <option value="dediee">Entrée dédiée (VIP)</option>
+      <option value="principale">Entrée principale (Candidats, Essentiel et Premium)</option>
       <option value="">Accueil unique (tous les passes)</option>
     </select>
     <button type="submit" class="btn btn-primary">Commencer</button>

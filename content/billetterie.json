@@ -8,10 +8,8 @@
     "fermetureTexte": "lundi 15 février 2027 à 23h59"
   },
   "ouverture": "2027-03-01T00:00:00+01:00",
-  "finPrevente": "2027-03-14T23:59:59+01:00",
   "fermeture": "2027-06-30T23:59:59+01:00",
   "ouvertureTexte": "lundi 1er mars 2027",
-  "finPreventeTexte": "dimanche 14 mars 2027",
   "fermetureTexte": "mercredi 30 juin 2027",
   "maxParCommande": 10,
   "_ficheGoogle": "Mettre ficheGoogleActive à true quand la date et le lieu sont officiels : la fiche « Événement » (date, lieu, billetterie) est alors ajoutée à l'accueil et à la billetterie pour Google.",
@@ -52,7 +50,7 @@
       "places": null,
       "avantages": [
         "Accès à la grande finale",
-        "Pin's officiel et goodies"
+        "Pin's officiel"
       ]
     },
     "premium": {
@@ -62,14 +60,15 @@
         "prevente",
         "vente"
       ],
-      "porte": "dediee",
-      "sousTitre": "Entrée dédiée · Zone Premium",
+      "porte": "principale",
+      "sousTitre": "Zone Premium · Cocktail",
       "places": null,
       "avantages": [
         "Accès à la grande finale",
-        "Pin's officiel et goodies",
-        "Entrée dédiée",
-        "Zone Premium"
+        "Pin's officiel",
+        "Goodies",
+        "Zone Premium",
+        "Cocktail de clôture"
       ]
     },
     "vip": {
@@ -84,25 +83,26 @@
       "places": null,
       "avantages": [
         "Accès à la grande finale",
-        "Pin's officiel et goodies",
-        "Entrée dédiée",
+        "Pin's officiel",
+        "Goodies",
         "Zone Premium",
-        "Places aux premiers rangs",
         "Cocktail de clôture",
+        "Entrée dédiée",
+        "Places aux premiers rangs",
         "Accès privilégié aux personnalités"
       ]
     }
   },
-  "_datesPublic": "À CONFIRMER : dates provisoires de la billetterie publique (après la clôture des candidatures). La pause (content/site.json) empêche toute ouverture tant qu'elle est active.",
+  "_datesPublic": "À CONFIRMER : dates provisoires de la billetterie publique (après la clôture des candidatures), sans prévente. La pause (content/site.json) empêche toute ouverture tant qu'elle est active. Pour réactiver une prévente, ajouter finPrevente et finPreventeTexte.",
   "_places": "Nombre de places par pass, invitations comprises (null = pas de limite). À FIXER quand la salle de la finale sera connue.",
   "portes": {
     "dediee": {
       "nom": "Entrée dédiée",
-      "detail": "Premium et VIP"
+      "detail": "VIP"
     },
     "principale": {
       "nom": "Entrée principale",
-      "detail": "Candidats et Essentiel"
+      "detail": "Candidats, Essentiel et Premium"
     }
   }
 }

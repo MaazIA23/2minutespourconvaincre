@@ -651,7 +651,7 @@
     var code = memoire("2mpc-accueil-code"), porte = memoire("2mpc-accueil-porte") || "";
     var video = $("controle-video"), canvas = $("controle-canvas"), ctx = canvas.getContext("2d", { willReadFrequently: true });
     var detecteur = null, flux = null, pause = false, dernier = "", dernierLe = 0, retour = null;
-    var nomsPortes = { dediee: "Entrée dédiée (Premium et VIP)", principale: "Entrée principale (Candidats et Essentiel)", "": "Accueil unique" };
+    var nomsPortes = { dediee: "Entrée dédiée (VIP)", principale: "Entrée principale (Candidats, Essentiel et Premium)", "": "Accueil unique" };
 
     function compteur(c) { if (c) $("controle-compteur").textContent = c.entrees + " entrée" + (c.entrees > 1 ? "s" : "") + " sur " + c.total + " billets"; }
 

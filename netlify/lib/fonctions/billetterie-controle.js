@@ -38,7 +38,7 @@ async function valider(store, numero, cle, porte) {
       await noterRefus(store, { motif: "deja", numero, nom: qui.nom, porte });
       return { resultat: "deja", message: `Déjà utilisé à ${heure(billet.entree.le)}${billet.entree.porte ? ` (${billet.entree.porte})` : ""}`, ...qui };
     }
-    // Deux entrées : « dediee » (Premium, VIP) et « principale » (Candidat, Essentiel) ; sans poste choisi, accueil unique.
+    // Deux entrées : « dediee » (VIP) et « principale » (Candidat, Essentiel, Premium) ; sans poste choisi, accueil unique.
     const portes = B.config.portes || {};
     const porteBillet = cat.porte || "principale";
     if (porte && portes[porte] && porte !== porteBillet) {

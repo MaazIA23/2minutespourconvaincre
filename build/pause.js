@@ -40,8 +40,6 @@ const c = billetterie.candidats;
 const limite = candidature.dateLimiteCandidatures;
 const DYNAMIQUES = [
   [`Jusqu'au ${c.fermetureTexte}, la billetterie est réservée aux candidats. Elle ouvrira au public le ${billetterie.ouvertureTexte}.`, "La billetterie de la 3ème édition ouvrira prochainement : d'abord pour les candidats, avec le Pass Candidat, puis au public."],
-  [`Prévente : tarif réduit jusqu'au ${billetterie.finPreventeTexte}.`, "Prévente : tarif réduit pendant les premiers jours de vente."],
-  [`Une prévente à tarif réduit aura lieu jusqu'au ${billetterie.finPreventeTexte}.`, "Une prévente à tarif réduit aura lieu dès l'ouverture."],
   [`du ${c.ouvertureTexte} au ${c.fermetureTexte}, depuis la page`, "pendant la période de candidature, depuis la page"],
   [`la billetterie ouvre au public le ${billetterie.ouvertureTexte}.`, "la billetterie ouvrira prochainement au public."],
   [`La billetterie ouvre au public le ${billetterie.ouvertureTexte}.`, "La billetterie ouvrira prochainement."],
