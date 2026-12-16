@@ -29,7 +29,7 @@
         "candidats"
       ],
       "sousTitre": "Candidature · Grande finale",
-      "places": null,
+      "places": 50,
       "avantages": [
         "Étude de votre candidature par le jury",
         "Accès à la grande finale, même si vous n'êtes pas sélectionné(e)",
@@ -47,7 +47,7 @@
       ],
       "porte": "principale",
       "sousTitre": "Accès à la grande finale",
-      "places": null,
+      "places": 50,
       "avantages": [
         "Accès à la grande finale",
         "Pin's officiel"
@@ -62,7 +62,7 @@
       ],
       "porte": "principale",
       "sousTitre": "Zone Premium · Cocktail",
-      "places": null,
+      "places": 50,
       "avantages": [
         "Accès à la grande finale",
         "Pin's officiel",
@@ -80,7 +80,7 @@
       ],
       "porte": "dediee",
       "sousTitre": "Zone VIP · Premiers rangs · Accès aux personnalités",
-      "places": null,
+      "places": 100,
       "avantages": [
         "Accès à la grande finale",
         "Pin's officiel",
@@ -94,7 +94,7 @@
     }
   },
   "_datesPublic": "À CONFIRMER : dates provisoires de la billetterie publique (après la clôture des candidatures), sans prévente. La pause (content/site.json) empêche toute ouverture tant qu'elle est active. Pour réactiver une prévente, ajouter finPrevente et finPreventeTexte.",
-  "_places": "Nombre de places par pass, invitations comprises (null = pas de limite). À FIXER quand la salle de la finale sera connue.",
+  "_places": "Salle de 300 places : Candidat 50, Essentiel 50, Premium 50, VIP 100 (dont environ 50 invitations, qui comptent dans les places du VIP) et 50 places en réserve, hors vente. Quand un pass est épuisé, débloquer une partie de la réserve en augmentant ses « places » puis republier : c'est ce qui crée l'effet d'urgence.",
   "portes": {
     "dediee": {
       "nom": "Entrée dédiée",
@@ -104,5 +104,6 @@
       "nom": "Entrée principale",
       "detail": "Candidats, Essentiel et Premium"
     }
-  }
+  },
+  "reserve": 50
 }
