@@ -212,7 +212,7 @@ ${(() => {
   <div class="container cta-final-inner">
     <div class="reveal">
       <h2>Soyez averti(e) dès l'ouverture</h2>
-      <p>Les candidatures ouvrent le 15 janvier 2027. Laissez votre e-mail : vous recevrez une confirmation, puis une alerte le jour de l'ouverture.</p>
+      <p>Les candidatures ouvrent le 1er février 2027. Laissez votre e-mail : vous recevrez une confirmation, puis une alerte le jour de l'ouverture.</p>
     </div>
     <form class="contact-form reveal" id="waitlist-form-e3" data-netlify="true" name="liste-attente-candidature" netlify-honeypot="societe" novalidate>
       <input type="hidden" name="form-name" value="liste-attente-candidature">

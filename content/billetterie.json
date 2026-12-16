@@ -2,10 +2,10 @@
   "_comment": "Billetterie de la 3ème édition. Les prix ne sont PAS ici (dépôt public) : ils sont dans la variable Netlify BILLETTERIE_TARIFS. Heures de Cotonou (UTC+1).",
   "_candidats": "Période des candidatures : seul le Pass Candidat est en vente (un pass par commande, à son nom), puis le formulaire de candidature. Les passes du public (Essentiel, Premium, VIP) ne sont vendus qu'à partir de l'ouverture au public.",
   "candidats": {
-    "ouverture": "2027-01-15T00:00:00+01:00",
-    "fermeture": "2027-02-15T23:59:59+01:00",
-    "ouvertureTexte": "vendredi 15 janvier 2027",
-    "fermetureTexte": "lundi 15 février 2027 à 23h59"
+    "ouverture": "2027-02-01T00:00:00+01:00",
+    "fermeture": "2027-02-28T23:59:59+01:00",
+    "ouvertureTexte": "lundi 1er février 2027",
+    "fermetureTexte": "dimanche 28 février 2027 à 23h59"
   },
   "ouverture": "2027-03-01T00:00:00+01:00",
   "fermeture": "2027-06-30T23:59:59+01:00",
