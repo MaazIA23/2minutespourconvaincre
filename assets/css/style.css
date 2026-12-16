@@ -1503,3 +1503,22 @@ body { top: 0 !important; position: static !important; }
 #don .soutien-securite { font-size: .8rem; color: var(--ink-soft); text-align: center; margin: 10px 0 0; }
 #don .soutien-paypal { max-width: 760px; margin: 28px auto 0; text-align: center; font-size: .92rem; color: var(--ink-soft); }
 #don .soutien-paypal a { color: var(--navy-950); font-weight: 600; text-decoration: underline; text-underline-offset: 3px; }
+
+/* ---------- 300 Voix : les coachs ---------- */
+.coachs-grille { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(170px, 1fr)); gap: 30px 22px; }
+.coach { display: flex; flex-direction: column; align-items: center; text-align: center; gap: 8px; }
+.coach-photo { width: 140px; height: 140px; border-radius: 50%; object-fit: cover; border: 3px solid var(--gold); box-shadow: 0 12px 28px -14px rgba(4, 11, 82, .55); background: #eef1ff; }
+.coach-initiales { display: grid; place-items: center; font: 800 2.2rem/1 var(--font-heading); color: var(--navy-950); }
+.coach-nom { margin: 6px 0 0; font-size: 1rem; line-height: 1.3; color: var(--navy-950); }
+.coach-nom strong { display: block; font-weight: 800; letter-spacing: .02em; }
+.coach-badge { display: inline-block; font-size: .76rem; font-weight: 600; color: #6b4e12; background: #fbf1d3; border-radius: 999px; padding: 4px 11px; }
+#coachs-300-voix > .container { display: block; }
+#coachs-300-voix .section-head { max-width: 760px; margin: 0 auto 40px; text-align: center; }
+@media (min-width: 900px) { .coachs-grille { grid-template-columns: repeat(5, 1fr); } }
+@media (max-width: 520px) { .coachs-grille { grid-template-columns: repeat(2, 1fr); gap: 26px 14px; } .coach-photo { width: 116px; height: 116px; } }
+#coachs-300-voix .coachs-grille { margin-top: 56px; }
+#coachs-300-voix .section-head, #coachs-300-voix .section-lead { text-align: center; margin-left: auto; margin-right: auto; }
+#coachs-300-voix .section-head h2::after { margin-left: auto; margin-right: auto; }
+#coachs-300-voix .section-head { position: static; }
+#coachs-300-voix .section-head .section-lead { text-align: center; }
+#coachs-300-voix p { text-align: center; text-align-last: center; hyphens: none; }
