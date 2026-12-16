@@ -5,3 +5,10 @@
 [functions]
   directory = "netlify/functions"
   node_bundler = "esbuild"
+
+# Ancien nom du dossier (liens déjà partagés) → dossier de présentation 2027
+[[redirects]]
+  from = "/assets/documents/dossier-sponsoring-2mpc-2027-essentiel.pdf"
+  to = "/assets/documents/dossier-presentation-2mpc-2027.pdf"
+  status = 301
+  force = true

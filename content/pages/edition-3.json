@@ -281,8 +281,8 @@
           "photo": "/assets/img/coachs/leonidas-mewoussi.jpg"
         }
       ],
-      "_note": "Section prête, masquée (visible: false) jusqu'à la liste définitive et l'accord de chaque coach.",
-      "visible": false
+      "_note": "Section affichée depuis le 16/12/2026 à la demande de la cliente. Passer visible à false pour la masquer.",
+      "visible": true
     }
   },
   "candidatureFormat": {
