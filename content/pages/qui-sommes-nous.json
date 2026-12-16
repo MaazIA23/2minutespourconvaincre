@@ -101,7 +101,7 @@
     ],
     "livre": {
       "titre": "Chroniques d'une voix qui s'est révélée, Tome 1 : De l'Ombre à la Scène",
-      "description": "Premier livre de Mazidath Bello, lancé lors de la 2ème édition. Un récit autobiographique et une méthode pour révéler sa voix, porté par la conviction que la prise de parole n'est pas un don réservé à quelques-uns mais une compétence.",
+      "description": "Premier livre de Mazidath BELLO, lancé lors de la 2ème édition. Un récit autobiographique et une méthode pour révéler sa voix, porté par la conviction que la prise de parole n'est pas un don réservé à quelques-uns mais une compétence.",
       "disponibilite": "Disponible en version papier en France et à Cotonou, ainsi qu'en e-book.",
       "photo": "/assets/img/livre/chroniques-maquette.jpg",
       "lienAchat": "https://www.lamuseeloquente.fr/boutique/#chroniques-d-une-voix-qui-s-est-revelee",
@@ -127,57 +127,57 @@
     "titre": "Une équipe engagée derrière le concours",
     "membres": [
       {
-        "nom": "Mazidath Bello",
+        "nom": "Mazidath BELLO",
         "role": "Fondatrice & directrice du concours",
         "photo": "/assets/img/equipe/mazidath-bello-equipe.jpg"
       },
       {
-        "nom": "Élie Ladedji",
+        "nom": "Élie LADEDJI",
         "role": "Responsable croissance & stratégie",
         "photo": "/assets/img/equipe/elie-ladedji.jpg"
       },
       {
-        "nom": "Marielle Adjalla",
+        "nom": "Marielle ADJALLA",
         "role": "Chargée de l'orchestration événementielle",
         "photo": "/assets/img/equipe/marielle-adjalla.jpg"
       },
       {
-        "nom": "Amadou Ibrahim",
+        "nom": "Amadou IBRAHIM",
         "role": "Chargé de l'innovation technologique",
         "photo": "/assets/img/equipe/amadou-ibrahim.jpg"
       },
       {
-        "nom": "Carine Gnamou",
+        "nom": "Carine GNAMOU",
         "role": "Chargée de la communication & des médias",
         "photo": "/assets/img/equipe/carine-gnamou.jpg"
       },
       {
-        "nom": "Gracia Ahro",
+        "nom": "Gracia AHRO",
         "role": "Chargée de la logistique",
         "photo": "/assets/img/equipe/gracia-ahro.jpg"
       },
       {
-        "nom": "Lolita Winsavi",
+        "nom": "Lolita WINSAVI",
         "role": "Chargée des relations extérieures",
         "photo": "/assets/img/equipe/lolita-winsavi.jpg"
       },
       {
-        "nom": "Audrey Bonnialy",
+        "nom": "Audrey BONNIALY",
         "role": "Chargée des Partenariats & du Mécénat",
         "photo": "/assets/img/equipe/audrey-bonnialy.jpg"
       },
       {
-        "nom": "José Pascaël Agbo",
+        "nom": "José Pascaël AGBO",
         "role": "Coordinateur du Cercle des Lauréats",
         "photo": "/assets/img/equipe/jose-pascael-agbo.jpg"
       },
       {
-        "nom": "Anisette Toto Agbré",
+        "nom": "Anisette Toto AGBRÉ",
         "role": "Chargée des finances",
         "photo": "/assets/img/equipe/anisette-toto-agbre.jpg"
       },
       {
-        "nom": "Ezékias Gbessé",
+        "nom": "Ezékias Mahugnon GBESSÉ",
         "role": "Ambassadeur Jeunesse & 300 Voix",
         "photo": "/assets/img/equipe/ezekias-gbesse.jpg"
       }

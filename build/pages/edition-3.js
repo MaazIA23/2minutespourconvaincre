@@ -120,6 +120,28 @@ function render(data) {
   </div>
 </section>
 
+${(() => {
+  const c = edition3.programme300Voix.coachs;
+  if (!c || !(c.visible || process.env.APERCU_COACHS)) return "";
+  const initiales = (x) => (x.prenom[0] + x.nom[0]).toUpperCase();
+  return `<section class="section coachs-300" id="coachs-300-voix">
+  <div class="container">
+    <div class="section-head reveal">
+      <p class="eyebrow">${c.eyebrow}</p>
+      <h2>${c.titre}</h2>
+      <p class="section-lead">${c.texte}</p>
+    </div>
+    <ul class="coachs-grille">
+      ${c.liste.map((x) => `<li class="coach reveal">
+        ${x.photo ? `<img class="coach-photo" src="${x.photo}" alt="${x.prenom} ${x.nom}, coach 300 Voix" loading="lazy" width="600" height="600">` : `<span class="coach-photo coach-initiales" aria-hidden="true">${initiales(x)}</span>`}
+        <p class="coach-nom">${x.prenom} <strong>${x.nom}</strong></p>
+        <span class="coach-badge">${x.badge}</span>
+      </li>`).join("\n      ")}
+    </ul>
+  </div>
+</section>`;
+})()}
+
 <section class="section voix-engager" id="300-voix-engager">
   <div class="container voix-engager-grille">
     <div class="voix-engager-bloc reveal">

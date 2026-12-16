@@ -7,14 +7,14 @@
       "palmares": [
         {
           "prix": "Grande Gagnante, Championne de l'Éloquence 2025",
-          "nom": "Ezéchielle Bouet",
+          "nom": "Ezéchielle BOUET",
           "photo": "/assets/img/palmares/1ere-edition/ezechielle-bouet.jpg",
           "lots": "Trophée de la lauréate, enveloppe financière de 200 000 FCFA, titre de Championne de l'Éloquence 2025, lots divers.",
           "citation": "Pour ma part, les félicitations reviennent à la Muse Éloquente qui a bien voulu relever ce défi avec nous."
         },
         {
           "prix": "Deuxième place",
-          "nom": "Tristan Kounde",
+          "nom": "Tristan KOUNDE",
           "photo": "/assets/img/palmares/1ere-edition/tristan-kounde.jpg",
           "lots": "Enveloppe financière de 100 000 FCFA, lots divers.",
           "citation": "Je tiens à remercier chaleureusement la Muse Éloquente pour l'initiative exceptionnelle et l'originalité du concours d'éloquence « Deux Minutes Pour Convaincre »."
@@ -30,7 +30,7 @@
       "palmares": [
         {
           "prix": "1er prix, Grand Champion",
-          "nom": "José Pascaël Agbo",
+          "nom": "José Pascaël AGBO",
           "profession": "Étudiant en droit",
           "photo": "/assets/img/palmares/2eme-edition/jose-pascael-agbo.jpg",
           "lots": "300 000 FCFA, trophée, lots partenaires, gadgets à l'effigie du concours, attestation officielle de participation.",
@@ -42,7 +42,7 @@
         },
         {
           "prix": "2ème prix",
-          "nom": "Ezékias Gbessé",
+          "nom": "Ezékias Mahugnon GBESSÉ",
           "profession": "Étudiant en administration du travail et de la sécurité sociale",
           "photo": "/assets/img/palmares/2eme-edition/ezekias-gbesse.jpg",
           "lots": "200 000 FCFA, trophée, lots partenaires, gadgets à l'effigie du concours, attestation officielle de participation.",
@@ -54,7 +54,7 @@
         },
         {
           "prix": "Prix du leadership féminin",
-          "nom": "Audrey Bonnialy",
+          "nom": "Audrey BONNIALY",
           "profession": "Enseignante de physique-chimie",
           "photo": "/assets/img/palmares/2eme-edition/audrey-bonnialy.jpg",
           "lots": "Trophée, lots partenaires, gadgets à l'effigie du concours, attestation officielle de participation.",
@@ -69,11 +69,11 @@
         "titre": "Sur cette scène, il n'y a pas eu de perdants.",
         "description": "Les cinq autres finalistes, chacun ayant traversé un processus de sélection exigeant pour arriver jusqu'à cette finale, ont reçu un lot de consolation ainsi qu'une attestation officielle de participation :",
         "liste": [
-          { "nom": "Anisette Toto Agbré", "profession": "Assistante comptable", "photo": "/assets/img/palmares/2eme-edition/anisette-toto-agbre.jpg" },
-          { "nom": "Liliane T. Agyemang", "profession": "Écrivaine et employée à Erevan", "photo": "/assets/img/palmares/2eme-edition/liliane-agyemang.jpg" },
-          { "nom": "Anita Dadelé", "profession": "Experte en sécurité informatique", "photo": "/assets/img/palmares/2eme-edition/anita-dadele.jpg" },
-          { "nom": "Géovani De Souza", "profession": "Écrivain, interprète de conférence et traducteur", "photo": "/assets/img/palmares/2eme-edition/geovani-de-souza.jpg" },
-          { "nom": "Urbain Azalou-Tingbé", "profession": "Analyste en stratégie et gouvernance", "photo": "/assets/img/palmares/2eme-edition/urbain-azalou-tingbe.jpg" }
+          { "nom": "Anisette Toto AGBRÉ", "profession": "Assistante comptable", "photo": "/assets/img/palmares/2eme-edition/anisette-toto-agbre.jpg" },
+          { "nom": "Liliane T. AGYEMANG", "profession": "Écrivaine et employée à Erevan", "photo": "/assets/img/palmares/2eme-edition/liliane-agyemang.jpg" },
+          { "nom": "Anita DADELÉ", "profession": "Experte en sécurité informatique", "photo": "/assets/img/palmares/2eme-edition/anita-dadele.jpg" },
+          { "nom": "Géovani DE SOUZA", "profession": "Écrivain, interprète de conférence et traducteur", "photo": "/assets/img/palmares/2eme-edition/geovani-de-souza.jpg" },
+          { "nom": "Urbain AZALOU-TINGBÉ", "profession": "Analyste en stratégie et gouvernance", "photo": "/assets/img/palmares/2eme-edition/urbain-azalou-tingbe.jpg" }
         ]
       },
       "totalFinalistes": 8

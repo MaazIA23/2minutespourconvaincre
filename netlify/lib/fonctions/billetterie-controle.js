@@ -24,7 +24,7 @@ async function valider(store, numero, cle, porte) {
       await noterRefus(store, { motif: "inconnu", numero, porte });
       return { resultat: "inconnu", message: "Billet inconnu" };
     }
-    const cat = B.config.categories[billet.categorie];
+    const cat = B.config.categories[billet.categorie] || { nom: String(billet.categorie || "") };
     const qui = { numero: billet.numero, nom: `${billet.prenom} ${billet.nom.toUpperCase()}`, categorie: cat.nom, invitation: billet.type === "invitation" };
     if (billet.annule) {
       await noterRefus(store, { motif: "annule", numero, nom: qui.nom, porte });
@@ -38,11 +38,13 @@ async function valider(store, numero, cle, porte) {
       await noterRefus(store, { motif: "deja", numero, nom: qui.nom, porte });
       return { resultat: "deja", message: `Déjà utilisé à ${heure(billet.entree.le)}${billet.entree.porte ? ` (${billet.entree.porte})` : ""}`, ...qui };
     }
-    if (porte && B.CATEGORIES.includes(porte) && porte !== billet.categorie) {
-      const file = billet.categorie === "vip" ? "file VIP, à gauche" : "file Standard, à droite";
-      return { resultat: "file", message: `Billet ${cat.nom} : ${file}`, ...qui };
+    // Deux entrées : « dediee » (VIP) et « principale » (Candidat, Essentiel, Premium) ; sans poste choisi, accueil unique.
+    const portes = B.config.portes || {};
+    const porteBillet = cat.porte || "principale";
+    if (porte && portes[porte] && porte !== porteBillet) {
+      return { resultat: "file", message: `${B.nomPass(billet.categorie)} : ${portes[porteBillet] ? portes[porteBillet].nom.toLowerCase() : "accueil"}`, ...qui };
     }
-    const nomPorte = porte && B.CATEGORIES.includes(porte) ? `Porte ${B.config.categories[porte].nom}` : "Accueil";
+    const nomPorte = porte && portes[porte] ? portes[porte].nom : "Accueil";
     billet.entree = { le: new Date().toISOString(), porte: nomPorte };
     const ecrit = await store.setJSON(`billets/${numero}`, billet, { onlyIfMatch: lu.etag });
     if (!ecrit.modified) continue;
@@ -93,7 +95,7 @@ exports.handler = async function (event) {
     const resultats = Object.values(index.billets)
       .filter((b) => sansAccents(`${b.prenom} ${b.nom} ${b.numero}`).includes(q))
       .slice(0, 30)
-      .map((b) => ({ numero: b.numero, nom: `${b.prenom} ${b.nom.toUpperCase()}`, categorie: B.config.categories[b.categorie].nom, invitation: b.type === "invitation", annule: b.annule, test: b.test && !B.modeTest(), entree: b.entree ? heure(b.entree.le) : null }));
+      .map((b) => ({ numero: b.numero, nom: `${b.prenom} ${b.nom.toUpperCase()}`, categorie: B.nomCategorie(b.categorie), invitation: b.type === "invitation", annule: b.annule, test: b.test && !B.modeTest(), entree: b.entree ? heure(b.entree.le) : null }));
     return B.reponse(200, { resultats });
   }
 

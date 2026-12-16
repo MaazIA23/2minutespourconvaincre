@@ -97,7 +97,7 @@
     <div class="billetterie-etat" id="billetterie-avant" hidden>
       <p class="eyebrow">Bientôt</p>
       <h2>La billetterie ouvrira prochainement.</h2>
-      <p>Une prévente à tarif réduit aura lieu dès l'ouverture. Suivez-nous sur nos réseaux pour ne pas manquer l'ouverture.</p>
+      <p>Suivez-nous sur nos réseaux pour ne pas manquer l'ouverture.</p>
       <p id="billetterie-avant-candidats" hidden>Vous souhaitez candidater&nbsp;? Les candidats obtiennent leur pass en avant-première, pendant la période de candidature, depuis la page <a href="/candidature/">Candidature</a>.</p>
     </div>
     <div class="billetterie-etat" id="billetterie-fermee" hidden>
@@ -108,46 +108,87 @@
     <div class="billetterie-candidats" id="billetterie-candidats" hidden>
       <p class="eyebrow">Avant-première candidats</p>
       <h2>Étape 1 sur 2&nbsp;: votre pass</h2>
-      <p>La candidature est gratuite. Pour participer, il vous suffit d'obtenir votre pass pour la grande finale, Standard ou VIP&nbsp;: votre place est garantie, que vous soyez sélectionné(e) ou non. Dès votre paiement confirmé, vous recevez votre billet par e-mail et vous êtes redirigé(e) vers votre formulaire de candidature.</p>
-      <p class="billetterie-candidats-public">La billetterie de la 3ème édition ouvrira prochainement : d'abord en avant-première pour les candidats, puis au public.</p>
+      <p>Pour candidater, obtenez votre Pass Candidat&nbsp;: il comprend l'étude de votre candidature par le jury et votre place à la grande finale, que vous soyez sélectionné(e) ou non. Dès votre paiement confirmé, vous recevez votre pass par e-mail et vous êtes redirigé(e) vers votre formulaire de candidature, où vous ajoutez le lien de votre vidéo.</p>
+      <p class="billetterie-candidats-public">La billetterie de la 3ème édition ouvrira prochainement : d'abord pour les candidats, avec le Pass Candidat, puis au public.</p>
     </div>
 
     <form id="billetterie-form" class="billetterie-form" novalidate hidden>
-      <p class="billetterie-prevente" id="billetterie-prevente" hidden>Prévente : tarif réduit pendant les premiers jours de vente.</p>
+      <p id="billetterie-prevente" hidden></p>
       <fieldset class="formules">
         <legend class="sr-only">Choisissez votre formule</legend>
         <label class="formule">
-      <input type="radio" name="categorie" value="standard" required checked>
+      <input type="radio" name="categorie" value="candidat" required>
       <span class="formule-carte">
-        <span class="formule-nom">Standard</span>
-        <span class="formule-prix" data-prix="standard" hidden></span>
-        <span class="formule-restantes" data-restantes="standard" hidden></span>
+        <span class="formule-nom">Pass Candidat</span>
+        <span class="formule-prix" data-prix="candidat" hidden></span>
+        <span class="formule-restantes" data-restantes="candidat" hidden></span>
+        <ul class="formule-avantages">
+          <li class=""><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.2 4.2L19 7"/></svg> Étude de votre candidature par le jury</li>
+          <li class=""><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.2 4.2L19 7"/></svg> Accès à la grande finale, même si vous n'êtes pas sélectionné(e)</li>
+          <li class=""><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.2 4.2L19 7"/></svg> Attestation de participation</li>
+          <li class=""><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.2 4.2L19 7"/></svg> Pin's officiel et goodies</li>
+        </ul>
+        <span class="formule-choix">Choisir ce pass</span>
+      </span>
+    </label>
+        <label class="formule">
+      <input type="radio" name="categorie" value="essentiel" required>
+      <span class="formule-carte">
+        <span class="formule-nom">Pass Essentiel</span>
+        <span class="formule-prix" data-prix="essentiel" hidden></span>
+        <span class="formule-restantes" data-restantes="essentiel" hidden></span>
         <ul class="formule-avantages">
           <li class=""><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.2 4.2L19 7"/></svg> Accès à la grande finale</li>
-          <li class=""><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.2 4.2L19 7"/></svg> Cocktail de clôture</li>
-          <li class=""><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.2 4.2L19 7"/></svg> Badge et goodies personnalisés</li>
-          <li class="absent"><span aria-hidden="true">–</span> Entrée et file dédiées</li>
-          <li class="absent"><span aria-hidden="true">–</span> Espace VIP</li>
-          <li class="absent"><span aria-hidden="true">–</span> Accès privilégié aux panélistes et personnalités</li>
+          <li class=""><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.2 4.2L19 7"/></svg> Pin's officiel</li>
+          <li class="absent"><span aria-hidden="true">–</span> Goodies</li>
+          <li class="absent"><span aria-hidden="true">–</span> Zone Premium</li>
+          <li class="absent"><span aria-hidden="true">–</span> Cocktail de clôture</li>
+          <li class="absent"><span aria-hidden="true">–</span> Zone VIP</li>
+          <li class="absent"><span aria-hidden="true">–</span> Entrée dédiée</li>
+          <li class="absent"><span aria-hidden="true">–</span> Places aux premiers rangs</li>
+          <li class="absent"><span aria-hidden="true">–</span> Accès privilégié aux personnalités</li>
         </ul>
-        <span class="formule-choix">Choisir Standard</span>
+        <span class="formule-choix">Choisir le Pass Essentiel</span>
+      </span>
+    </label>
+        <label class="formule">
+      <input type="radio" name="categorie" value="premium" required>
+      <span class="formule-carte">
+        <span class="formule-nom">Pass Premium</span>
+        <span class="formule-prix" data-prix="premium" hidden></span>
+        <span class="formule-restantes" data-restantes="premium" hidden></span>
+        <ul class="formule-avantages">
+          <li class=""><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.2 4.2L19 7"/></svg> Accès à la grande finale</li>
+          <li class=""><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.2 4.2L19 7"/></svg> Pin's officiel</li>
+          <li class=""><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.2 4.2L19 7"/></svg> Goodies</li>
+          <li class=""><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.2 4.2L19 7"/></svg> Zone Premium</li>
+          <li class=""><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.2 4.2L19 7"/></svg> Cocktail de clôture</li>
+          <li class="absent"><span aria-hidden="true">–</span> Zone VIP</li>
+          <li class="absent"><span aria-hidden="true">–</span> Entrée dédiée</li>
+          <li class="absent"><span aria-hidden="true">–</span> Places aux premiers rangs</li>
+          <li class="absent"><span aria-hidden="true">–</span> Accès privilégié aux personnalités</li>
+        </ul>
+        <span class="formule-choix">Choisir le Pass Premium</span>
       </span>
     </label>
         <label class="formule formule-vip">
       <input type="radio" name="categorie" value="vip" required>
       <span class="formule-carte">
-        <span class="formule-nom">VIP</span>
+        <span class="formule-nom">Pass VIP</span>
         <span class="formule-prix" data-prix="vip" hidden></span>
         <span class="formule-restantes" data-restantes="vip" hidden></span>
         <ul class="formule-avantages">
           <li class=""><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.2 4.2L19 7"/></svg> Accès à la grande finale</li>
+          <li class=""><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.2 4.2L19 7"/></svg> Pin's officiel</li>
+          <li class=""><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.2 4.2L19 7"/></svg> Goodies</li>
+          <li class="absent"><span aria-hidden="true">–</span> Zone Premium</li>
           <li class=""><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.2 4.2L19 7"/></svg> Cocktail de clôture</li>
-          <li class=""><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.2 4.2L19 7"/></svg> Badge VIP et goodies personnalisés</li>
-          <li class=""><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.2 4.2L19 7"/></svg> Entrée et file dédiées</li>
-          <li class=""><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.2 4.2L19 7"/></svg> Espace VIP</li>
-          <li class=""><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.2 4.2L19 7"/></svg> Accès privilégié aux panélistes et personnalités</li>
+          <li class=""><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.2 4.2L19 7"/></svg> Zone VIP</li>
+          <li class=""><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.2 4.2L19 7"/></svg> Entrée dédiée</li>
+          <li class=""><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.2 4.2L19 7"/></svg> Places aux premiers rangs</li>
+          <li class=""><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.2 4.2L19 7"/></svg> Accès privilégié aux personnalités</li>
         </ul>
-        <span class="formule-choix">Choisir VIP</span>
+        <span class="formule-choix">Choisir le Pass VIP</span>
       </span>
     </label>
       </fieldset>

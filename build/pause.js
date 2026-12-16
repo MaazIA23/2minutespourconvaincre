@@ -3,6 +3,8 @@
 // et aucune ouverture automatique (candidatures, billetterie, alerte e-mail). Le contenu d'origine reste intact :
 // passer "actif" à false et republier suffit à tout remettre comme avant.
 const site = require("../content/site.json");
+const billetterie = require("../content/billetterie.json");
+const candidature = require("../content/pages/candidature.json");
 
 const actif = () => !!(site.pause && site.pause.actif);
 const LOIN = "2099-01-01T00:00:00+01:00";
@@ -33,6 +35,23 @@ const PHRASES = [
   ["</svg> Mars 2027</span>", "</svg> Dates à venir</span>"],
   [", en mars 2027.", "."],
 ];
+// Mêmes phrases, construites à partir des dates en vigueur (billetterie.json, candidature.json) : elles suivent tout changement de date.
+const c = billetterie.candidats;
+const limite = candidature.dateLimiteCandidatures;
+const DYNAMIQUES = [
+  [`Jusqu'au ${c.fermetureTexte}, la billetterie est réservée aux candidats. Elle ouvrira au public le ${billetterie.ouvertureTexte}.`, "La billetterie de la 3ème édition ouvrira prochainement : d'abord pour les candidats, avec le Pass Candidat, puis au public."],
+  [`du ${c.ouvertureTexte} au ${c.fermetureTexte}, depuis la page`, "pendant la période de candidature, depuis la page"],
+  [`la billetterie ouvre au public le ${billetterie.ouvertureTexte}.`, "la billetterie ouvrira prochainement au public."],
+  [`La billetterie ouvre au public le ${billetterie.ouvertureTexte}.`, "La billetterie ouvrira prochainement."],
+  [`Billetterie de la grande finale, ${billetterie.evenement.date}.`, "Billetterie de la grande finale de la 3ème édition."],
+  [`${billetterie.evenement.date} · ${billetterie.evenement.lieu} (${billetterie.evenement.salle}). Réservez votre place`, "Grande finale à Cotonou : date et lieu annoncés prochainement. Réservez bientôt votre place"],
+  [`Rendez-vous le ${billetterie.evenement.date.toLowerCase()} !`, "Rendez-vous à la grande finale !"],
+  [`jusqu'au ${limite}.`, "jusqu'à la date limite de candidature."],
+  [`Candidatures ouvertes jusqu'au <strong>${limite}</strong>`, "Candidatures bientôt ouvertes"],
+  [", du 15 janvier au 15 février 2027, avant", ", avant"],
+  ["Les candidatures pour la 3ème édition sont ouvertes du 15 janvier au 15 février 2027, 23h59.", "Les dates de candidature de la 3ème édition seront annoncées prochainement."],
+];
+
 // Mentions génériques du mois (menu, titres, descriptions), sur toutes les pages.
 const GENERIQUES = [["(mars 2027)", "(2027)"], ["pour mars 2027", "pour 2027"], ["en mars 2027", "en 2027"], ["3ème édition, mars 2027", "3ème édition"], ["À Cotonou, en 2027.", "À Cotonou."]];
 
@@ -40,7 +59,7 @@ function transformer(html, slug) {
   if (!actif()) return html;
   html = html.replace(/<section\b[^>]*id="compte-a-rebours"[\s\S]*?<\/section>/, "");
   html = html.replace(/data-open-date="[^"]*"/g, `data-open-date="${LOIN}"`).replace(/data-masquer-apres="[^"]*"/g, `data-masquer-apres="${LOIN}"`);
-  if (slug !== "vote") for (const [a, b] of PHRASES) html = html.split(a).join(b);
+  if (slug !== "vote") for (const [a, b] of [...PHRASES, ...DYNAMIQUES]) html = html.split(a).join(b);
   for (const [a, b] of GENERIQUES) html = html.split(a).join(b);
   return html;
 }

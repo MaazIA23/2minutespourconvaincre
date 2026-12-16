@@ -214,6 +214,75 @@
         "label": "Découvrir l'impact",
         "lien": "/impact/"
       }
+    },
+    "coachs": {
+      "eyebrow": "Les coachs",
+      "titre": "Ils transmettent la parole",
+      "texte": "Dix coachs, dont des lauréats des éditions précédentes, formés pour accompagner les jeunes à Cotonou, Abomey-Calavi et Parakou.",
+      "liste": [
+        {
+          "prenom": "José Pascaël",
+          "nom": "AGBO",
+          "badge": "Coach",
+          "photo": "/assets/img/equipe/jose-pascael-agbo.jpg"
+        },
+        {
+          "prenom": "Ezékias Mahugnon",
+          "nom": "GBESSÉ",
+          "badge": "Coach",
+          "photo": "/assets/img/equipe/ezekias-gbesse.jpg"
+        },
+        {
+          "prenom": "Audrey",
+          "nom": "BONNIALY",
+          "badge": "Coach",
+          "photo": "/assets/img/equipe/audrey-bonnialy.jpg"
+        },
+        {
+          "prenom": "Ezéchielle",
+          "nom": "BOUET",
+          "badge": "Coach",
+          "photo": "/assets/img/coachs/ezechielle-bouet.jpg"
+        },
+        {
+          "prenom": "Tristan",
+          "nom": "KOUNDE",
+          "badge": "Coach",
+          "photo": "/assets/img/coachs/tristan-kounde.jpg"
+        },
+        {
+          "prenom": "Lolita",
+          "nom": "WINSAVI",
+          "badge": "Coach",
+          "photo": "/assets/img/equipe/lolita-winsavi.jpg"
+        },
+        {
+          "prenom": "Élie",
+          "nom": "LADEDJI",
+          "badge": "Coach",
+          "photo": "/assets/img/equipe/elie-ladedji.jpg"
+        },
+        {
+          "prenom": "Carine",
+          "nom": "GNAMOU",
+          "badge": "Coach",
+          "photo": "/assets/img/equipe/carine-gnamou.jpg"
+        },
+        {
+          "prenom": "Gracia",
+          "nom": "AHRO",
+          "badge": "Coach",
+          "photo": "/assets/img/equipe/gracia-ahro.jpg"
+        },
+        {
+          "prenom": "Léonidas Alban Matevi",
+          "nom": "MEWOUSSI",
+          "badge": "Coach",
+          "photo": "/assets/img/coachs/leonidas-mewoussi.jpg"
+        }
+      ],
+      "_note": "Section prête, masquée (visible: false) jusqu'à la liste définitive et l'accord de chaque coach.",
+      "visible": false
     }
   },
   "candidatureFormat": {

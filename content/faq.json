@@ -23,7 +23,7 @@
         },
         {
           "question": "Comment candidater ?",
-          "reponse": "La candidature se fait en deux étapes, depuis la page Candidature. Étape 1 : vous obtenez votre pass pour la grande finale, Standard ou VIP. Étape 2 : dès votre paiement confirmé, vous êtes redirigé(e) vers votre formulaire de candidature, déjà prérempli, et vous y ajoutez le lien de votre vidéo. Cette vidéo est une prestation de deux minutes sur un thème que vous choisissez librement, dans laquelle vous devez nous convaincre comme si vous étiez déjà sur scène. Sur scène, en revanche, la thématique est dévoilée sur le moment : c'est tout l'art de l'improvisation."
+          "reponse": "La candidature se fait en deux étapes, depuis la page Candidature. Étape 1 : vous obtenez votre Pass Candidat. Étape 2 : dès votre paiement confirmé, vous êtes redirigé(e) vers votre formulaire de candidature, déjà prérempli, et vous y ajoutez le lien de votre vidéo. Cette vidéo est une prestation de deux minutes sur un thème que vous choisissez librement, dans laquelle vous devez nous convaincre comme si vous étiez déjà sur scène. Sur scène, en revanche, la thématique est dévoilée sur le moment : c'est tout l'art de l'improvisation."
         },
         {
           "question": "Comment envoyer ma vidéo de candidature ?",
@@ -34,20 +34,20 @@
           "reponse": "Non. Chaque candidat ne peut présenter qu'une seule vidéo, et une seule candidature est possible par pass : choisissez celle qui vous représente le mieux."
         },
         {
-          "question": "La candidature est-elle gratuite ?",
-          "reponse": "Oui. Pour participer, il vous suffit d'obtenir votre pass pour la grande finale, Standard ou VIP au choix : c'est votre billet nominatif, et votre place est garantie, que vous soyez sélectionné(e) ou non. Les candidats obtiennent leur pass en avant-première, du 15 au 30 janvier 2027, avant l'ouverture de la billetterie au public."
+          "question": "Comment fonctionne le Pass Candidat ?",
+          "reponse": "Pour candidater, vous obtenez le Pass Candidat. Il comprend l'étude de votre candidature par le jury et votre place à la grande finale, que vous soyez sélectionné(e) ou non, ainsi qu'une attestation de participation, le pin's officiel et des goodies. C'est votre billet nominatif. Il est disponible uniquement pendant la période de candidature, du 15 janvier au 15 février 2027, avant l'ouverture de la billetterie au public."
         },
         {
           "question": "Et si je ne suis pas sélectionné(e) ?",
-          "reponse": "Votre place pour la grande finale reste garantie : votre pass Standard ou VIP vous donne accès à la soirée, que vous soyez sélectionné(e) ou non. Le pass n'est pas remboursable, sauf en cas d'annulation de l'événement par l'organisateur."
+          "reponse": "Votre place pour la grande finale reste garantie : votre Pass Candidat vous donne accès à la soirée, que vous soyez sélectionné(e) ou non. Le pass n'est pas remboursable, sauf en cas d'annulation de l'événement par l'organisateur."
         },
         {
           "question": "J'ai payé mon pass mais je n'ai pas terminé ma candidature, que faire ?",
-          "reponse": "Pas d'inquiétude : l'e-mail contenant votre billet comporte un bouton « Déposer ma candidature ». Il vous ramène à votre formulaire, jusqu'au 30 janvier 2027 à 23h59."
+          "reponse": "Pas d'inquiétude : l'e-mail contenant votre billet comporte un bouton « Déposer ma candidature ». Il vous ramène à votre formulaire, jusqu'au 15 février 2027 à 23h59."
         },
         {
           "question": "Quelle est la date limite pour candidater ?",
-          "reponse": "Les candidatures pour la 3ème édition sont ouvertes du 15 au 30 janvier 2027, 23h59."
+          "reponse": "Les candidatures pour la 3ème édition sont ouvertes du 15 janvier au 15 février 2027, 23h59."
         },
         {
           "question": "Que se passe-t-il après l'envoi de ma candidature ?",
@@ -80,7 +80,7 @@
         },
         {
           "question": "Qui organise Deux Minutes Pour Convaincre ?",
-          "reponse": "L'événement est organisé par La Muse Éloquente, agence de communication et de conseil spécialisée dans l'accompagnement et la formation en prise de parole, fondée par Mazidath Bello."
+          "reponse": "L'événement est organisé par La Muse Éloquente, agence de communication et de conseil spécialisée dans l'accompagnement et la formation en prise de parole, fondée par Mazidath BELLO."
         },
         {
           "question": "Comment devenir partenaire ou sponsor ?",
@@ -93,7 +93,7 @@
       "questions": [
         {
           "question": "Qui peut assister à la finale ?",
-          "reponse": "L'événement est ouvert à tous, sans condition d'âge, avec un billet Standard ou VIP."
+          "reponse": "L'événement est ouvert à tous, sans condition d'âge, avec un Pass Essentiel, Premium ou VIP."
         },
         {
           "question": "Comment se présente mon billet ?",

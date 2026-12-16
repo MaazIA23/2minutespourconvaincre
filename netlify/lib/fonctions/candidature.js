@@ -26,7 +26,7 @@ exports.handler = async function (event) {
     if (!fiche) return B.reponse(404, { error: "Pass introuvable, ou paiement pas encore confirmé." });
     return B.reponse(200, {
       statut: fiche.statut, prenom: fiche.prenom, nom: fiche.nom, email: fiche.email, whatsapp: fiche.whatsapp, fonction: fiche.fonction,
-      categorie: B.config.categories[fiche.categorie].nom, ouverte: B.periode() === "candidats", fermeture: B.config.candidats.fermetureTexte,
+      categorie: B.nomCategorie(fiche.categorie), ouverte: B.periode() === "candidats", fermeture: B.config.candidats.fermetureTexte,
     });
   }
 
@@ -64,7 +64,7 @@ exports.handler = async function (event) {
     `Candidat : ${fiche.prenom} ${fiche.nom} (${fiche.email}, ${fiche.whatsapp})`,
     `Âge : ${age} ans · Fonction : ${fonction} · Pays de résidence : ${pays}`,
     `Vidéo : ${videoUrl}`,
-    `Pass : ${B.config.categories[fiche.categorie].nom}, billet ${fiche.billet}`,
+    `Pass : ${B.nomCategorie(fiche.categorie)}, billet ${fiche.billet}`,
   ]);
   return B.reponse(200, { ok: true, prenom: fiche.prenom, email: fiche.email });
 };

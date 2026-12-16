@@ -31,7 +31,7 @@ exports.handler = async function (event) {
     fiches.sort((a, b) => ((a.deposeeLe || a.payeLe) < (b.deposeeLe || b.payeLe) ? 1 : -1));
     return B.reponse(200, {
       fermeture: B.config.candidats.fermetureTexte,
-      candidatures: fiches.map((f) => ({ ...f, categorie: B.config.categories[f.categorie].nom, lienDepot: B.lienDepot(f.pass) })),
+      candidatures: fiches.map((f) => ({ ...f, categorie: B.nomCategorie(f.categorie), lienDepot: B.lienDepot(f.pass) })),
     });
   }
 

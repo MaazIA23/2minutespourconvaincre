@@ -20,6 +20,7 @@ exports.handler = async function (event) {
   const a = corps.acheteur || {};
   const acheteur = { prenom: B.propre(a.prenom), nom: B.propre(a.nom), email: B.propre(a.email, 120).toLowerCase(), whatsapp: B.propre(a.whatsapp, 30), fonction: B.propre(a.fonction, 80) };
   if (!categorie) return B.reponse(400, { error: "Merci de choisir une catégorie de billet." });
+  if (!B.disponible(categorie, p)) return B.reponse(400, { error: candidat ? "Pendant la période des candidatures, seul le Pass Candidat est en vente." : `Le ${B.nomPass(categorie)} n'est pas en vente pendant cette période.` });
   if (candidat && quantite !== 1) return B.reponse(400, { error: "Un seul pass par candidature : il est à votre nom." });
   if (!(quantite >= 1 && quantite <= B.config.maxParCommande)) return B.reponse(400, { error: `Vous pouvez commander de 1 à ${B.config.maxParCommande} billets.` });
   if (!acheteur.prenom || !acheteur.nom) return B.reponse(400, { error: "Merci d'indiquer votre prénom et votre nom." });
@@ -47,7 +48,7 @@ exports.handler = async function (event) {
   const prixUnitaire = B.prixPeriode(t, categorie, p);
   const montant = prixUnitaire * quantite;
   const id = crypto.randomBytes(12).toString("hex");
-  const nomCat = B.config.categories[categorie].nom;
+  const nomCat = B.nomPass(categorie);
 
   // Essai du parcours sans paiement, réservé à l'équipe (mot de passe de l'espace billetterie) : billet marqué TEST.
   if (corps.essai) {
@@ -63,7 +64,7 @@ exports.handler = async function (event) {
 
   try {
     const creation = await B.fedapay("/transactions", "POST", {
-      description: candidat ? `Pass candidat ${nomCat} · Grande finale Deux Minutes Pour Convaincre` : `${quantite} billet(s) ${nomCat} · Grande finale Deux Minutes Pour Convaincre`,
+      description: `${quantite} × ${nomCat} · Grande finale Deux Minutes Pour Convaincre`,
       amount: montant,
       currency: { iso: "XOF" },
       callback_url: `${process.env.URL || "https://2minpourconvaincre.com"}/billetterie/merci/?commande=${id}`,

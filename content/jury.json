@@ -4,36 +4,36 @@
   "intro": "Quatre personnalités ont été choisies pour évaluer les prestations des finalistes :",
   "membres": [
     {
-      "nom": "Mme Régine Amlon",
+      "nom": "Mme Régine AMLON",
       "titre": "Distinguished Toastmaster et experte en communication et leadership, figure incontournable de l'art oratoire au Bénin.",
       "photo": "/assets/img/jury/regine-amlon.jpg"
     },
     {
-      "nom": "M. Habib Aboukhedoud",
+      "nom": "M. Habib ABOUKHEDOUD",
       "titre": "Commandant de bord, instructeur d'aviation et fondateur du mouvement citoyen « Ensemble, on décolle ».",
       "photo": "/assets/img/jury/habib-aboukhedoud.jpg"
     },
     {
-      "nom": "M. Dany Vodji",
+      "nom": "M. Dany VODJI",
       "titre": "Producteur et acteur événementiel, voix emblématique de Radio Wéké et LC2 TV depuis la fin des années 1990.",
       "photo": "/assets/img/jury/dany-vodji.jpg"
     },
     {
-      "nom": "Mme Espoir Abogourin",
+      "nom": "Mme Espoir ABOGOURIN",
       "titre": "Auteure, réalisatrice et stratège en communication, connue affectueusement sous le nom de « Tata Espoir ».",
       "photo": "/assets/img/jury/espoir-abogourin.jpg"
     }
   ],
   "coachFinalistes": {
-    "nom": "M. Georges Amlon",
+    "nom": "M. Georges AMLON",
     "titre": "Ancien Directeur Général de l'ORTB et expert reconnu de la prise de parole. Encadre, avec deux autres coachs, le programme d'accompagnement des finalistes."
   },
   "maitreDeCeremonie": {
-    "nom": "Ladislas Padonou",
+    "nom": "Ladislas PADONOU",
     "titre": "Maître de cérémonie de l'événement, pour la deuxième année consécutive."
   },
   "moderatricePanel": {
-    "nom": "Isis Amouzoun",
+    "nom": "Isis AMOUZOUN",
     "age": 15,
     "titre": "Oratrice et coach junior au Kids Speaker Program, élève en Première D et passionnée d'intelligence artificielle.",
     "photo": "/assets/img/panel/isis-amouzoun.jpg"
