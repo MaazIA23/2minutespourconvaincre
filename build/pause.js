@@ -39,6 +39,14 @@ const PHRASES = [
 const c = billetterie.candidats;
 const limite = candidature.dateLimiteCandidatures;
 const DYNAMIQUES = [
+  ["Les candidatures seront ouvertes du 1er au 28 février 2027 à 23h59. Pour être prévenu(e) dès l'ouverture, inscrivez-vous sur la liste d'attente de la page Candidature.", "Les dates de candidature seront annoncées prochainement. Pour être prévenu(e) dès l'ouverture, inscrivez-vous sur la liste d'attente de la page Candidature."],
+  ["Du 1er au 28 février 2027, la candidature à la 3ème édition se fera en vidéo.", "Pour la 3ème édition, la candidature se fera en vidéo."],
+  ["Les candidatures pour la 3ème édition ouvriront le 1er février 2027. Inscrivez-vous dès maintenant pour être informé(e) en priorité dès l'ouverture.", "Le calendrier de la 3ème édition sera annoncé très prochainement. Inscrivez-vous dès maintenant pour être informé(e) en priorité dès l'ouverture."],
+  ["Les candidatures ouvrent le 1er février 2027. Laissez votre e-mail : vous recevrez une confirmation, puis une alerte le jour de l'ouverture.", "Les dates de candidature seront annoncées très prochainement. Laissez votre e-mail : vous recevrez une confirmation, puis une alerte le jour de l'ouverture."],
+  ["Ouverture le 1er février 2027", "Soyez prévenu(e) de l'ouverture"],
+  ["Les candidatures ouvrent le <strong>1er février 2027</strong>", "Le calendrier des candidatures sera annoncé prochainement"],
+  [", du 1er au 28 février 2027, avant", ", avant"],
+  ["Les candidatures pour la 3ème édition sont ouvertes du 1er au 28 février 2027, 23h59.", "Les dates de candidature de la 3ème édition seront annoncées prochainement."],
   [`Jusqu'au ${c.fermetureTexte}, la billetterie est réservée aux candidats. Elle ouvrira au public le ${billetterie.ouvertureTexte}.`, "La billetterie de la 3ème édition ouvrira prochainement : d'abord pour les candidats, avec le Pass Candidat, puis au public."],
   [`du ${c.ouvertureTexte} au ${c.fermetureTexte}, depuis la page`, "pendant la période de candidature, depuis la page"],
   [`la billetterie ouvre au public le ${billetterie.ouvertureTexte}.`, "la billetterie ouvrira prochainement au public."],
