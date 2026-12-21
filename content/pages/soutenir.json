@@ -57,5 +57,10 @@
     "url": "https://www.paypal.me/MazidathBello",
     "texte": "Vous êtes à l'étranger ? Vous pouvez aussi nous soutenir par",
     "lien": "PayPal"
+  },
+  "dossier300": {
+    "texte": "Envie d'en savoir plus sur le programme ?",
+    "lien": "/assets/documents/programme-300-voix-2mpc-2027.pdf",
+    "label": "Télécharger le dossier 300 Voix (PDF)"
   }
 }
