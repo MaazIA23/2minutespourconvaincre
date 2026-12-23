@@ -73,6 +73,7 @@ function render(data) {
     <div class="acc-voix-actions">
       <a href="${edition3.programme300Voix.ctaPrincipal.lien}" class="btn btn-primary btn-lg">${edition3.programme300Voix.ctaPrincipal.label} →</a>
       <a href="${edition3.programme300Voix.ctaSecondaire.lien}" class="btn btn-ghost">${edition3.programme300Voix.ctaSecondaire.label} ↓</a>
+      ${edition3.programme300Voix.dossier ? `<a href="${edition3.programme300Voix.dossier.lien}" class="btn btn-ghost" target="_blank" rel="noopener" download>${edition3.programme300Voix.dossier.label} ↧</a>` : ""}
     </div>
   </div>
 </section>
@@ -148,6 +149,7 @@ ${(() => {
       <h3>${edition3.programme300Voix.etablissements.titre}</h3>
       <p>${edition3.programme300Voix.etablissements.texte}</p>
       <a href="${edition3.programme300Voix.etablissements.cta.lien}" class="btn btn-primary">${edition3.programme300Voix.etablissements.cta.label}</a>
+      ${edition3.programme300Voix.dossier ? `<a href="${edition3.programme300Voix.dossier.lien}" class="btn btn-outline" target="_blank" rel="noopener" download>${edition3.programme300Voix.dossier.label}</a>` : ""}
     </div>
     <div class="voix-engager-bloc reveal">
       <h3>${edition3.programme300Voix.partenaires.titre}</h3>

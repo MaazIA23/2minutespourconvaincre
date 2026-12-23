@@ -283,6 +283,10 @@
       ],
       "_note": "Section affichée depuis le 16/12/2026 à la demande de la cliente. Passer visible à false pour la masquer.",
       "visible": true
+    },
+    "dossier": {
+      "label": "Télécharger le dossier 300 Voix",
+      "lien": "/assets/documents/programme-300-voix-2mpc-2027.pdf"
     }
   },
   "candidatureFormat": {

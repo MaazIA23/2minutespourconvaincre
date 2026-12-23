@@ -1523,3 +1523,7 @@ body { top: 0 !important; position: static !important; }
 #coachs-300-voix .section-head .section-lead { text-align: center; }
 #coachs-300-voix p { text-align: center; text-align-last: center; hyphens: none; }
 #coachs-300-voix .section-head .section-lead { text-wrap: balance; text-indent: 0; padding: 0; }
+.voix-engager-bloc:first-child .btn-outline,
+.charte-v2 .voix-engager-bloc:first-child .btn-outline { color: #fff; border-color: rgba(255,255,255,.55); background: transparent; }
+.voix-engager-bloc:first-child .btn-outline:hover,
+.charte-v2 .voix-engager-bloc:first-child .btn-outline:hover { color: var(--navy-950, #040B52); background: #F4D77A; border-color: #F4D77A; }
