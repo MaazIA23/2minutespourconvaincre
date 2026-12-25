@@ -1,0 +1,95 @@
+{
+  "_comment": "Assistant du site (bulle en bas à droite de chaque page). Réponses fixes, sans IA : modifier ce fichier puis republier. Ne jamais y mettre de date non publique ni de prix de pass (les prix sont dans Netlify). Les liens sont relatifs au site.",
+  "titre": "Une question ?",
+  "sousTitre": "L'assistant de Deux Minutes Pour Convaincre",
+  "accueil": "Bonjour 👋 Je réponds aux questions les plus fréquentes sur le concours. Choisissez un sujet ci-dessous.",
+  "relance": "Une autre question ?",
+  "whatsappTexte": "Pas de réponse ? Écrivez-nous sur WhatsApp",
+  "whatsappMessage": "Bonjour, j'ai une question à propos de Deux Minutes Pour Convaincre.",
+  "questions": [
+    {
+      "id": "concours",
+      "question": "C'est quoi, Deux Minutes Pour Convaincre ?",
+      "reponse": "Un concours d'éloquence et d'improvisation : deux orateurs s'affrontent sur une même thématique, dévoilée sur le moment, avec des thèses opposées, et seulement deux minutes chacun pour convaincre le jury et le public. Il est organisé par La Muse Éloquente.",
+      "lien": "/a-propos/",
+      "lienTexte": "Découvrir le concours"
+    },
+    {
+      "id": "quand",
+      "question": "Où et quand a lieu la 3ème édition ?",
+      "reponse": "La grande finale de la 3ème édition aura lieu à Cotonou. La date et le lieu exacts seront annoncés très prochainement sur le site et sur nos réseaux sociaux.",
+      "lien": "/editions/3eme-edition/",
+      "lienTexte": "Voir la 3ème édition"
+    },
+    {
+      "id": "qui-candidate",
+      "question": "Qui peut candidater ?",
+      "reponse": "Toute personne âgée de 18 à 30 ans, résidant au Bénin, quelle que soit sa nationalité, et passionnée par la prise de parole.",
+      "lien": "/candidature/",
+      "lienTexte": "Voir la page Candidature"
+    },
+    {
+      "id": "comment-candidater",
+      "question": "Comment candidater ?",
+      "reponse": "La candidature se fait en vidéo, en deux étapes : vous obtenez d'abord votre Pass Candidat, puis vous remplissez le formulaire avec le lien de votre vidéo. Les dates seront annoncées prochainement : inscrivez-vous sur la liste d'attente pour être prévenu(e) dès l'ouverture.",
+      "lien": "/candidature/",
+      "lienTexte": "M'inscrire sur la liste d'attente"
+    },
+    {
+      "id": "pass-candidat",
+      "question": "Que comprend le Pass Candidat ?",
+      "reponse": "L'étude de votre candidature par le jury, votre place à la grande finale, même si vous n'êtes pas sélectionné(e), une attestation de participation, ainsi que le pin's officiel et des goodies.",
+      "lien": "/billetterie/",
+      "lienTexte": "Voir la billetterie"
+    },
+    {
+      "id": "billets",
+      "question": "Comment assister à la finale ?",
+      "reponse": "La finale est ouverte à tous, sans condition d'âge, avec un Pass Essentiel, Premium ou VIP. Chaque billet est nominatif et porte un QR code à présenter à l'entrée. La billetterie ouvrira prochainement.",
+      "lien": "/billetterie/",
+      "lienTexte": "Voir les passes"
+    },
+    {
+      "id": "paiement",
+      "question": "Comment payer ?",
+      "reponse": "Le paiement se fait en ligne, de façon sécurisée, par Mobile Money. Vous recevez votre billet par e-mail dès le paiement confirmé.",
+      "lien": "/billetterie/",
+      "lienTexte": "Aller à la billetterie"
+    },
+    {
+      "id": "billet-perdu",
+      "question": "Je n'ai pas reçu mon billet",
+      "reponse": "Pensez à vérifier vos courriers indésirables. Vous pouvez aussi retrouver vos billets à tout moment avec l'adresse e-mail utilisée lors de l'achat.",
+      "lien": "/billetterie/retrouver/",
+      "lienTexte": "Retrouver mes billets"
+    },
+    {
+      "id": "gain",
+      "question": "Qu'est-ce qu'on peut gagner ?",
+      "reponse": "Le grand gagnant ou la grande gagnante de la 3ème édition remporte le Grand Prix de la Francophonie, avec à la clé une semaine d'immersion dans un pays de l'espace francophone.",
+      "lien": "/editions/3eme-edition/",
+      "lienTexte": "Voir la 3ème édition"
+    },
+    {
+      "id": "300-voix",
+      "question": "C'est quoi, le programme 300 Voix ?",
+      "reponse": "Nous allons à la rencontre de 300 jeunes dans 10 établissements, à Cotonou, Abomey-Calavi et Parakou, pour une demi-journée de formation gratuite à la prise de parole, animée par nos coachs. Les deux meilleurs s'affronteront lors du duel des 300 Voix, sur la scène de la grande finale.",
+      "lien": "/editions/3eme-edition/#300-voix",
+      "lienTexte": "Découvrir 300 Voix"
+    },
+    {
+      "id": "soutenir",
+      "question": "Comment soutenir le concours ?",
+      "reponse": "Vous pouvez offrir sa formation à un jeune du programme 300 Voix (8 500 FCFA par jeune) ou faire un don libre, par Mobile Money ou par PayPal depuis l'étranger.",
+      "lien": "/soutenir/",
+      "lienTexte": "Je soutiens"
+    },
+    {
+      "id": "partenaire",
+      "question": "Devenir partenaire ou sponsor",
+      "reponse": "Toutes nos offres de partenariat sont présentées sur la page Partenaires, avec notre dossier de présentation à télécharger. Vous pouvez aussi nous écrire à contact@2minpourconvaincre.com.",
+      "lien": "/partenaires/",
+      "lienTexte": "Voir les offres"
+    }
+  ]
+}

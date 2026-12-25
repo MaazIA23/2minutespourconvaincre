@@ -37,6 +37,7 @@ function loadData() {
     soutenir: readJson("pages/soutenir.json"),
     vote: readJson("vote.json"),
     billetterie: readJson("billetterie.json"),
+    chatbot: readJson("chatbot.json"),
   };
 }
 
