@@ -118,16 +118,36 @@ function renderFooter(data) {
 </footer>`;
 }
 
+// Assistant du site (content/chatbot.json) : une bulle qui propose les questions fréquentes, avec des réponses fixes,
+// et renvoie vers WhatsApp quand la réponse ne suffit pas. Remplace l'ancien bouton WhatsApp flottant.
 function renderWhatsappFloat(data) {
   const phoneDigits = data.site.contact.telephoneWhatsapp.replace(/[^\d]/g, "");
-  const message = encodeURIComponent("Bonjour, j'ai une question à propos de Deux Minutes Pour Convaincre.");
+  const cb = data.chatbot;
+  const wa = `https://wa.me/${phoneDigits}?text=${encodeURIComponent(cb.whatsappMessage)}`;
+  const json = JSON.stringify({ accueil: cb.accueil, relance: cb.relance, questions: cb.questions }).replace(/</g, "\\u003c");
   return `
-<a href="https://wa.me/${phoneDigits}?text=${message}" target="_blank" rel="noopener" class="whatsapp-float" id="whatsapp-float" aria-label="Contactez-nous sur WhatsApp">
-  <span class="whatsapp-float-tooltip">Une question ? 👋</span>
-  <svg class="whatsapp-float-icon" viewBox="0 0 32 32" width="30" height="30" fill="#fff" aria-hidden="true">
-    <path d="M16.04 3C9.373 3 3.98 8.394 3.98 15.06c0 2.65.87 5.1 2.35 7.1L3.5 29l7-1.79a11.98 11.98 0 0 0 5.54 1.35h.005c6.667 0 12.06-5.394 12.06-12.06C28.1 8.394 22.706 3 16.04 3zm0 21.86h-.004a9.9 9.9 0 0 1-5.05-1.39l-.362-.215-3.75.96 1-3.653-.236-.375a9.86 9.86 0 0 1-1.51-5.23c0-5.46 4.446-9.9 9.917-9.9 2.65 0 5.14 1.033 7.01 2.905a9.84 9.84 0 0 1 2.9 6.997c0 5.46-4.447 9.9-9.916 9.9zm5.43-7.41c-.297-.148-1.758-.868-2.03-.967-.272-.099-.47-.148-.668.148-.198.297-.767.967-.94 1.166-.173.198-.347.223-.644.075-.297-.148-1.254-.462-2.388-1.472-.883-.787-1.48-1.76-1.653-2.058-.173-.297-.018-.458.13-.606.134-.133.297-.347.446-.52.148-.174.198-.298.297-.496.099-.198.05-.372-.025-.52-.074-.148-.668-1.61-.915-2.205-.24-.577-.485-.5-.668-.51l-.57-.01c-.198 0-.52.075-.792.372-.272.298-1.04 1.017-1.04 2.48s1.065 2.876 1.213 3.074c.148.198 2.096 3.2 5.08 4.487.71.306 1.263.489 1.694.626.712.227 1.36.195 1.873.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.288.173-1.412-.074-.124-.272-.198-.57-.347z"/>
-  </svg>
-</a>`;
+<div class="assistant" id="assistant">
+  <button type="button" class="assistant-bulle" id="assistant-bulle" aria-controls="assistant-panneau" aria-expanded="false" aria-label="Ouvrir l'assistant : une question ?">
+    <span class="assistant-bulle-tip">${cb.titre} 👋</span>
+    <svg class="assistant-ico-ouvrir" viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a8.5 8.5 0 0 1-12.4 7.6L3 21l1.4-5.1A8.5 8.5 0 1 1 21 12z"/><path d="M9.2 9.6a2.9 2.9 0 0 1 5.6 1c0 1.9-2.8 2.5-2.8 2.5"/><path d="M12 16.4h.01"/></svg>
+    <svg class="assistant-ico-fermer" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+  </button>
+  <section class="assistant-panneau" id="assistant-panneau" role="dialog" aria-label="${cb.titre}" hidden>
+    <header class="assistant-tete">
+      <span class="assistant-avatar" aria-hidden="true">2M</span>
+      <div><p class="assistant-titre">${cb.titre}</p><p class="assistant-sous-titre">${cb.sousTitre}</p></div>
+      <button type="button" class="assistant-fermer" id="assistant-fermer" aria-label="Fermer l'assistant">✕</button>
+    </header>
+    <div class="assistant-fil" id="assistant-fil" aria-live="polite"></div>
+    <footer class="assistant-pied">
+      <a class="assistant-wa" href="${wa}" target="_blank" rel="noopener">
+        <svg viewBox="0 0 32 32" width="18" height="18" fill="currentColor" aria-hidden="true"><path d="M16.04 3C9.373 3 3.98 8.394 3.98 15.06c0 2.65.87 5.1 2.35 7.1L3.5 29l7-1.79a11.98 11.98 0 0 0 5.54 1.35h.005c6.667 0 12.06-5.394 12.06-12.06C28.1 8.394 22.706 3 16.04 3zm0 21.86h-.004a9.9 9.9 0 0 1-5.05-1.39l-.362-.215-3.75.96 1-3.653-.236-.375a9.86 9.86 0 0 1-1.51-5.23c0-5.46 4.446-9.9 9.917-9.9 2.65 0 5.14 1.033 7.01 2.905a9.84 9.84 0 0 1 2.9 6.997c0 5.46-4.447 9.9-9.916 9.9z"/></svg>
+        ${cb.whatsappTexte}
+      </a>
+    </footer>
+  </section>
+  <script type="application/json" id="assistant-donnees">${json}</script>
+</div>`;
 }
 
 // Toutes les pages suivent la charte v2 « écran de scène » : Poppins + Kalam auto-hébergées, feuille charte-v2.css après style.css.

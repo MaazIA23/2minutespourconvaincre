@@ -841,3 +841,68 @@
     document.head.appendChild(s);
   })();
 })();
+
+// ---------- Assistant du site (content/chatbot.json) ----------
+// Réponses fixes : le visiteur choisit une question, la réponse s'affiche avec un lien vers la bonne page.
+(function () {
+  var racine = document.getElementById("assistant");
+  var donnees = document.getElementById("assistant-donnees");
+  if (!racine || !donnees) return;
+  var cb;
+  try { cb = JSON.parse(donnees.textContent); } catch (e) { return; }
+  var bulle = document.getElementById("assistant-bulle");
+  var panneau = document.getElementById("assistant-panneau");
+  var fil = document.getElementById("assistant-fil");
+  var fermer = document.getElementById("assistant-fermer");
+  var demarre = false;
+
+  function message(texte, qui) {
+    var p = document.createElement("div");
+    p.className = "assistant-msg assistant-msg-" + qui;
+    p.textContent = texte;
+    fil.appendChild(p);
+    return p;
+  }
+  function choix(titre) {
+    var bloc = document.createElement("div");
+    bloc.className = "assistant-choix";
+    if (titre) { var t = document.createElement("p"); t.className = "assistant-choix-titre"; t.textContent = titre; bloc.appendChild(t); }
+    cb.questions.forEach(function (q) {
+      var b = document.createElement("button");
+      b.type = "button"; b.className = "assistant-puce"; b.textContent = q.question;
+      b.addEventListener("click", function () { repondre(q, bloc); });
+      bloc.appendChild(b);
+    });
+    fil.appendChild(bloc);
+  }
+  function defiler() { fil.scrollTop = fil.scrollHeight; }
+  function repondre(q, bloc) {
+    bloc.remove();
+    message(q.question, "visiteur");
+    var attente = message("…", "assistant");
+    attente.classList.add("assistant-attente");
+    defiler();
+    setTimeout(function () {
+      attente.remove();
+      var r = message(q.reponse, "assistant");
+      if (q.lien) {
+        var a = document.createElement("a");
+        a.href = q.lien; a.className = "assistant-lien"; a.textContent = (q.lienTexte || "En savoir plus") + " →";
+        r.appendChild(a);
+      }
+      choix(cb.relance);
+      fil.scrollTop = r.offsetTop - fil.offsetTop - 8;
+    }, 450);
+  }
+  function ouvrir() {
+    panneau.hidden = false; racine.classList.add("est-ouvert"); bulle.setAttribute("aria-expanded", "true");
+    if (!demarre) { demarre = true; message(cb.accueil, "assistant"); choix(""); }
+    var premier = panneau.querySelector(".assistant-puce"); if (premier) premier.focus({ preventScroll: true });
+  }
+  function clore() {
+    panneau.hidden = true; racine.classList.remove("est-ouvert"); bulle.setAttribute("aria-expanded", "false"); bulle.focus();
+  }
+  bulle.addEventListener("click", function () { panneau.hidden ? ouvrir() : clore(); });
+  fermer.addEventListener("click", clore);
+  document.addEventListener("keydown", function (e) { if (e.key === "Escape" && !panneau.hidden) clore(); });
+})();
