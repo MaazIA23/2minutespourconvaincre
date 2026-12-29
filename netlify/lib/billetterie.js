@@ -87,6 +87,12 @@ const libelleTarif = { candidats: "Pass candidat", prevente: "Prévente", vente:
 // Prix unitaire d'un pass pour la période (la période des candidatures applique le prix de vente).
 const prixPeriode = (t, categorie, p) => t[categorie][p === "prevente" ? "prevente" : "vente"];
 
+// Lien d'invitation au groupe WhatsApp des candidats : réglé dans la variable Netlify WHATSAPP_GROUPE_CANDIDATS
+// (jamais dans le dépôt, qui est public), et remis uniquement aux détenteurs d'un Pass Candidat.
+const groupeCandidats = () => {
+  const u = String(process.env.WHATSAPP_GROUPE_CANDIDATS || "").trim().split("?")[0];
+  return /^https:\/\/chat\.whatsapp\.com\/[A-Za-z0-9]{10,40}$/.test(u) ? u : null;
+};
 const lienDepot = (idCommande) => `${SITE_URL}/candidature/?pass=${idCommande}#formulaire`;
 
 function lienBillet(b) {
@@ -175,6 +181,8 @@ function blocDepot(idCommande) {
       <p style="margin:0;font-size:12px;letter-spacing:2px;text-transform:uppercase;color:#e3c35a;font-weight:700">Étape 2 sur 2</p>
       <p style="margin:6px 0 10px;font-size:18px;font-weight:700;line-height:1.35">Déposez votre candidature avant le ${config.candidats.fermetureTexte}.</p>
       <a href="${lienDepot(idCommande)}" style="display:inline-block;padding:12px 22px;border-radius:999px;background:#e3c35a;color:#10154a;font-size:15px;font-weight:700;text-decoration:none">Déposer ma candidature</a>
+      ${groupeCandidats() ? `<p style="margin:16px 0 8px;font-size:15px;line-height:1.5">Rejoignez aussi le groupe WhatsApp des candidats : toutes les informations de l'édition y sont partagées en priorité.</p>
+      <a href="${groupeCandidats()}" style="display:inline-block;padding:10px 20px;border-radius:999px;border:2px solid #e3c35a;color:#ffffff;font-size:15px;font-weight:700;text-decoration:none">Rejoindre le groupe WhatsApp</a>` : ""}
     </td></tr>
   </table></td></tr>`;
 }
@@ -207,7 +215,7 @@ function emailBillets(billets, { invitation = false, candidature = null } = {}) 
     subject: sujet,
     ...gabarit(titre, paragraphes, null, "La scène qui révèle les orateurs.", {
       blocs: (candidature ? blocDepot(candidature) : "") + billets.map(blocBillet).join(""),
-      texteBlocs: (candidature ? `\nDéposer ma candidature (avant le ${config.candidats.fermetureTexte}) : ${lienDepot(candidature)}\n` : "") + "\n" + texteBlocs + "\n",
+      texteBlocs: (candidature ? `\nDéposer ma candidature (avant le ${config.candidats.fermetureTexte}) : ${lienDepot(candidature)}\n${groupeCandidats() ? `Rejoindre le groupe WhatsApp des candidats : ${groupeCandidats()}\n` : ""}` : "") + "\n" + texteBlocs + "\n",
       mention: invitation ? "Vous recevez cet e-mail car La Muse Éloquente vous a invité(e) via" : "Vous recevez cet e-mail suite à votre achat sur",
     }),
   };
@@ -296,6 +304,6 @@ async function finaliserCommande(store, idCommande, transaction) {
 }
 
 module.exports = {
-  config, CATEGORIES, disponible, categoriesDisponibles, nomPass, nomCategorie, magasin, reponse, lireCorps, egal, tarifs, modeTest, periode, libelleTarif, prixPeriode, lienDepot, lienBillet, notifierEquipe,
+  config, CATEGORIES, disponible, categoriesDisponibles, nomPass, nomCategorie, magasin, reponse, lireCorps, egal, tarifs, modeTest, periode, libelleTarif, prixPeriode, lienDepot, lienBillet, groupeCandidats, notifierEquipe,
   majIndex, lireIndex, placesRestantes, propre, emailValide, creerBillets, emailBillets, envoyerEmail, fedapay, finaliserCommande,
 };

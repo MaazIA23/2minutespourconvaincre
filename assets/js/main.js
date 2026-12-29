@@ -546,11 +546,21 @@
       var note = document.getElementById("form-note");
       var bouton = document.getElementById("cand-envoyer");
       var api = "/.netlify/functions/candidature";
+      // Bouton vers le groupe WhatsApp des candidats (lien fourni par le serveur, réservé aux détenteurs du pass).
+      function lienGroupe(url) {
+        if (!url || !/^https:\/\/chat\.whatsapp\.com\/[A-Za-z0-9]+$/.test(url) || document.getElementById("candidature-groupe")) return;
+        var p = document.createElement("p");
+        p.id = "candidature-groupe"; p.className = "billetterie-actions"; p.style.marginTop = "1rem";
+        p.innerHTML = 'Rejoignez le groupe WhatsApp des candidats : toutes les informations de l\'édition y sont partagées en priorité.<br><a class="btn btn-primary" style="margin-top:.6rem" target="_blank" rel="noopener" href="' + url + '">Rejoindre le groupe WhatsApp</a>';
+        texte.insertAdjacentElement("afterend", p);
+      }
+      var groupe = null;
       fetch(api + "?pass=" + id).then(function (res) { return res.json().then(function (d) { d._ok = res.ok; return d; }); }).then(function (d) {
         if (!d._ok) { texte.innerHTML = (d.error || "Pass introuvable.") + " Si vous venez de payer, patientez quelques instants puis rechargez la page, ou écrivez-nous à <a href=\"mailto:contact@2minpourconvaincre.com\">contact@2minpourconvaincre.com</a>."; return; }
-        if (d.statut === "deposee") { texte.textContent = "Votre candidature a bien été déposée, merci " + d.prenom + " ! Un e-mail de confirmation vous a été envoyé à " + d.email + "."; return; }
+        if (d.statut === "deposee") { texte.textContent = "Votre candidature a bien été déposée, merci " + d.prenom + " ! Un e-mail de confirmation vous a été envoyé à " + d.email + "."; lienGroupe(d.groupe); return; }
         if (!d.ouverte) { texte.textContent = "Les candidatures sont closes depuis le " + d.fermeture + ". Votre pass reste valable pour la grande finale."; return; }
         texte.textContent = "Votre pass " + d.categorie + " est confirmé, merci " + d.prenom + " ! Vérifiez vos informations, puis ajoutez le lien de votre vidéo.";
+        groupe = d.groupe;
         document.getElementById("cand-nom").value = d.nom;
         document.getElementById("cand-prenom").value = d.prenom;
         document.getElementById("cand-email").value = d.email;
@@ -570,6 +580,7 @@
           if (!d._ok) { note.textContent = d.error || "Votre envoi n'a pas pu aboutir. Merci de réessayer dans quelques instants."; bouton.disabled = false; return; }
           form.hidden = true;
           texte.textContent = "Merci " + d.prenom + ", votre candidature est bien envoyée ! Un e-mail de confirmation vous attend à " + d.email + ". Nous reviendrons vers vous à l'issue de la présélection.";
+          lienGroupe(d.groupe || groupe);
           texte.scrollIntoView({ behavior: "smooth", block: "center" });
         }).catch(function () { note.textContent = "Connexion impossible. Vérifiez votre réseau, puis réessayez."; bouton.disabled = false; });
       });

@@ -12,6 +12,7 @@ function emailCandidature(fiche) {
     ...gabarit(`${echappe(fiche.prenom)}, votre candidature est bien reçue.`, [
       `Merci d'avoir candidaté à la 3ème édition de Deux Minutes Pour Convaincre. Votre vidéo est entre les mains de notre équipe.`,
       `Nous reviendrons vers vous à l'issue de la présélection. Quelle que soit la suite, votre place pour la grande finale du <strong>${B.config.evenement.date.toLowerCase()}</strong> est garantie : votre billet n° ${echappe(fiche.billet)} vous a été envoyé par e-mail.`,
+      ...(B.groupeCandidats() ? [`Si ce n'est pas encore fait, rejoignez le groupe WhatsApp des candidats : toutes les informations de l'édition y sont partagées en priorité. <a href="${B.groupeCandidats()}" style="color:#071487;font-weight:700">Rejoindre le groupe WhatsApp</a>`] : []),
     ], null, "Et si la prochaine voix révélée était la vôtre ?", { mention: "Vous recevez cet e-mail suite à votre candidature sur" }),
   };
 }
@@ -27,6 +28,7 @@ exports.handler = async function (event) {
     return B.reponse(200, {
       statut: fiche.statut, prenom: fiche.prenom, nom: fiche.nom, email: fiche.email, whatsapp: fiche.whatsapp, fonction: fiche.fonction,
       categorie: B.nomCategorie(fiche.categorie), ouverte: B.periode() === "candidats", fermeture: B.config.candidats.fermetureTexte,
+      groupe: B.groupeCandidats(),
     });
   }
 
@@ -66,5 +68,5 @@ exports.handler = async function (event) {
     `Vidéo : ${videoUrl}`,
     `Pass : ${B.nomCategorie(fiche.categorie)}, billet ${fiche.billet}`,
   ]);
-  return B.reponse(200, { ok: true, prenom: fiche.prenom, email: fiche.email });
+  return B.reponse(200, { ok: true, prenom: fiche.prenom, email: fiche.email, groupe: B.groupeCandidats() });
 };
